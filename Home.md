@@ -19,7 +19,7 @@ Q. Over what horizons should questions be asked?
 Q. Along what dimensions should we select questions from the question bank?
    * Makridakis: 8(?) process types. See Intl journal of forecasting m6 competition.
    * News: readily available, a lot of relevant news, noisy news
-   * Subject: get an LLM to classify the questions
+   * Subject: use an LLM to classify the questions
 
 Q. How many questions should an LLM forecast?
    * _
