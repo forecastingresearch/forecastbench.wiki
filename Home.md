@@ -11,6 +11,9 @@ Q. Should we only ask binary questions?
 Q Is there a minimum number of forecasters that should be active on a question that is pulled from a market (Metaculus, Manifold, etc.) before we ask it?
    * _
 
+Q. Over what horizons should questions be asked?
+   * 7 days, 30 days, 90 days, 365 days, 730 days
+
 **Forecast Question Selection**
 
 Q. Along what dimensions should we select questions from the question bank?
