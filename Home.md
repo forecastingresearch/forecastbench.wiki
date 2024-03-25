@@ -1,0 +1,32 @@
+### Project-level decisions
+
+**Forecast Questions**
+
+Q. Should we only ask questions about future market values?
+   * Yes, where it makes sense, for now
+
+Q. Should we only ask binary questions?
+   * Yes, for now
+
+Q Is there a minimum number of forecasters that should be active on a question that is pulled from a market (Metaculus, Manifold, etc.) before we ask it?
+   * _
+
+**Forecast Question Selection**
+
+Q. Along what dimensions should we select questions from the question bank?
+   * Makridakis: 8(?) process types. See Intl journal of forecasting m6 competition.
+   * News: readily available, a lot of relevant news, noisy news
+   * Subject: get an LLM to classify the questions
+
+Q. How many questions should an LLM forecast?
+   * _
+
+**LLMs**
+
+Q. What value should we impute for an LLM that doesn’t forecast on a question?
+   * _
+
+Q. Should we request the ability to distribute LLM forecasts & reasoning?
+   * Yes.
+
+
