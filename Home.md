@@ -39,3 +39,7 @@ Q. Should we request the ability to distribute LLM forecasts & reasoning?
    * Yes.
 
 
+** Leaderboard **
+Q. Should we ignore questions that have resolved N/A?
+   * Yes.
+
