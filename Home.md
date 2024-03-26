@@ -14,7 +14,13 @@ Q Is there a minimum number of forecasters that should be active on a question t
 Q. Over what horizons should questions be asked?
    * 7 days, 30 days, 90 days, 365 days, 730 days
 
+Q. Should we provide descriptions of questions that come from online markets?
+   * Yes.
+
 **Forecast Question Selection**
+
+Q. Before selecting questions for humans/LLMs should we filter out ill-defined questions or those that are too personal?
+   * Yes. Use an LLM to do this.
 
 Q. Along what dimensions should we select questions from the question bank?
    * Makridakis: 8(?) process types. See Intl journal of forecasting m6 competition.
