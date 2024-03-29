@@ -23,6 +23,6 @@ These files are stored as JSON Lines files.
 ### Resolution File Fields
 * `id`: str (unique id given source, maps to `id` in Question File Field)
 * `source`: str (source of data, e.g. manifold)
-* datetime: str (date with UTC timestamp)
-* value: Any (float for prediction markets, list of str for wikidata, ...)
+* `datetime`: str (date with UTC timestamp)
+* `value`: Any (float for prediction markets, list of str for wikidata, ...)
 
