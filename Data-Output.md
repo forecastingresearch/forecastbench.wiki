@@ -15,7 +15,7 @@ These files are stored as JSON Lines files.
 * `question`: str
 * `background`: str or N/A
 * `source_resolution_criteria`: str or N/A (the resolution criteria provided by the source)
-* `begin_datetime`: str or N/A (date with UTC timestamp) 
+* `begin_datetime`: str or N/A (date in UTC like `) 
 * `close_datetime`: str or N/A (date with UTC timestamp) 
 * `url`: str (where the resolution value is found; using this to generate the resolution criteria)
 * `resolved`: bool or N/A
