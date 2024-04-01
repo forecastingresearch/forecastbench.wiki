@@ -15,14 +15,14 @@ These files are stored as JSON Lines files.
 * `question`: str
 * `background`: str or N/A
 * `source_resolution_criteria`: str or N/A (the resolution criteria provided by the source)
-* `begin_datetime`: str or N/A (date in UTC like `) 
-* `close_datetime`: str or N/A (date with UTC timestamp) 
+* `begin_datetime`: str or N/A (UTC date like `2024-04-01 02:48:46.584498+00:00`) 
+* `close_datetime`: str or N/A (UTC date like `2024-04-01 02:48:46.584498+00:00`) 
 * `url`: str (where the resolution value is found; using this to generate the resolution criteria)
 * `resolved`: bool or N/A
-* `resolution_datetime`: str or N/A (date with UTC timestamp) 
+* `resolution_datetime`: str or N/A (UTC date like `2024-04-01 02:48:46.584498+00:00`) 
 
 ### Resolution File Fields
 * `id`: str (unique id given source, maps to `id` in Question File Field)
-* `datetime`: str (date with UTC timestamp)
+* `datetime`: str (UTC date like `2024-04-01 02:48:46.584498+00:00`) 
 * `value`: Any (float for prediction markets, list of str for wikidata, ...)
 
