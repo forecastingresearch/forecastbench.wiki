@@ -3,8 +3,8 @@
 We get data from various sources every night, beginning at 12AM UTC.
 
 For every source that we get data from, we create two output files:
-1. Question File: `<<source>>_question.jsonl`
-1. Resolution File: `<<source>>_resolution.jsonl`
+1. Question File: `<<source>>_questions.jsonl`
+1. Resolution File: `<<source>>_resolutions.jsonl`
 
 Where `<<source>>` is the source of the questions (e.g. `manifold`, `wikidata_head_of_state_gov`, ...).
 
