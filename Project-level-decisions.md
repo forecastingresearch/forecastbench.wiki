@@ -12,7 +12,15 @@ Q Is there a minimum number of forecasters that should be active on a question t
    * _
 
 Q. Over what horizons should questions be asked?
-   * 7 days, 30 days, 90 days, 365 days, 730 days
+   * 1 week -> 7 days
+   * 1 month -> 30 days
+   * 3 months -> 90 days
+   * 6 months -> 180 days
+   * 1 year -> 365 days
+   * 3 years -> 1095 days
+   * 5 years -> 1825 days
+   * 10 years -> 3650 days
+
 
 Q. Should we provide descriptions of questions that come from online markets?
    * Yes.
