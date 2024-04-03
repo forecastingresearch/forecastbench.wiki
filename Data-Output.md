@@ -18,7 +18,7 @@ These files are stored as JSON Lines files.
 * `begin_datetime`: str or N/A (UTC date like `2024-04-01 02:48:46.584498+00:00`) 
 * `close_datetime`: str or N/A (UTC date like `2024-04-01 02:48:46.584498+00:00`) 
 * `url`: str (where the resolution value is found; using this to generate the resolution criteria)
-* `resolved`: bool or N/A
+* `resolved`: bool
 * `resolution_datetime`: str or N/A (UTC date like `2024-04-01 02:48:46.584498+00:00`) 
 
 ### Resolution File Fields
