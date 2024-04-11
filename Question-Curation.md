@@ -9,7 +9,7 @@ This step will create one output file: the Question File: `questions.ISO_DATE.js
 These files are stored as JSON Lines files.
 
 ### Question Fields
-* `id`: `str` (unique id given source)
+* `id`: `str` (unique id given `source`/`combination_of`)
 * `source`: `str` or `"N/A"` (if `"N/A"`, `combination_of` must be provided)
 * `combination_of`: `list` or `"N/A"` (`list` of `dict`, where each `dict` is a valid question) (if `"N/A"`, `source` must be provided)
 * `question`: `str`
