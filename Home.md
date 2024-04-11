@@ -2,9 +2,9 @@
 
 [Project Level Decisions](./Project-level-decisions)
 
-### Coding Steps
+### Workflow
 
-In order of the Google Cloud Workflow
+Steps in order of the Google Cloud Workflow
 
 1. [Fetch Questions and Resolutions](./Fetch-Questions-and-Resolutions)
 1. [Process Questions](./Process-Questions)
