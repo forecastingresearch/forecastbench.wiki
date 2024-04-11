@@ -8,14 +8,17 @@ This step will create one output file: the Question File: `questions.ISO_DATE.js
 
 These files are stored as JSON Lines files.
 
-### Question File Fields
+### Question Fields
 * `id`: `str` (unique id given source)
-* `source`: `str`
+* `source`: `str` or `"N/A"` (if `"N/A"`, `combination_of` must be provided)
+* `combination_of`: `list` or `"N/A"` (list of dict, where each dict is a valid question) (if `"N/A"`, `source` must be provided)
 * `question`: `str`
 * `background`: `str` or `"N/A"`
-* `source_resolution_criteria`: str or N/A (the resolution criteria provided by the source)
+* `source_resolution_criteria`: `str` or `"N/A"` (the resolution criteria provided by the source)
 * `begin_datetime`: `str` or `"N/A"` (UTC date like `2024-04-01 02:48:46.584498+00:00`) 
 * `close_datetime`: `str` or `"N/A"` (UTC date like `2024-04-01 02:48:46.584498+00:00`)  
 * `url`: `str` (where the resolution value is found; using this to generate the resolution criteria)
 * `resolution_criteria`: This is _our_ resolution criteria, showing how forecasts will be evaluated for each `source`.
 * `value_on_freeze_date`: The value of the market or comparison value the day the question was frozen.
+
+To support an unlimited number of question combinations, the 
