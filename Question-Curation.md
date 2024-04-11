@@ -11,7 +11,7 @@ These files are stored as JSON Lines files.
 ### Question Fields
 * `id`: `str` (unique id given source)
 * `source`: `str` or `"N/A"` (if `"N/A"`, `combination_of` must be provided)
-* `combination_of`: `list` or `"N/A"` (list of dict, where each dict is a valid question) (if `"N/A"`, `source` must be provided)
+* `combination_of`: `list` or `"N/A"` (`list` of `dict`, where each `dict` is a valid question) (if `"N/A"`, `source` must be provided)
 * `question`: `str`
 * `background`: `str` or `"N/A"`
 * `source_resolution_criteria`: `str` or `"N/A"` (the resolution criteria provided by the source)
