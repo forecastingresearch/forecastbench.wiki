@@ -19,6 +19,5 @@ These files are stored as JSON Lines files.
 * `close_datetime`: `str` or `"N/A"` (UTC date like `2022-05-02T05:00:00+00:00`)  
 * `url`: `str` (where the resolution value is found; using this to generate the resolution criteria)
 * `resolution_criteria`: This is _our_ resolution criteria, showing how forecasts will be evaluated for each `source`.
-* `value_on_freeze_date`: The value of the market or comparison value the day the question was frozen.
+* `value_on_freeze_datetime`: The value of the market or comparison value the day the question was frozen at 0:00 UTC.
 
-To support an unlimited number of question combinations, the 
