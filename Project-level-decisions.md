@@ -36,7 +36,7 @@ Q. Along what dimensions should we select questions from the question bank?
    * Subject: use an LLM to classify the questions
 
 Q. How many questions should an LLM forecast?
-   * 200 (decided on Slack #llm-benchmark 28 march)
+   * 1,000 (decided on call 15 April 2024)
 
 **LLMs**
 
