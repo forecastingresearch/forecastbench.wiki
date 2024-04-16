@@ -20,6 +20,7 @@ These files are stored as JSON Lines files.
 * `url`: `str` (where the resolution value is found; using this to generate the resolution criteria)
 * `resolved`: `bool`
 * `resolution_datetime`: `str` or `"N/A"` (UTC date like `2022-05-02T05:00:00+00:00`) 
+* `forecast_horizons`: `list` of `int` that contains the horizons over which we want forecasts for this question
 
 ### Resolution File Fields
 * `id`: `str` (unique id given source, maps to `id` in Question File Field)
