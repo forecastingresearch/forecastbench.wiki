@@ -25,6 +25,6 @@ These files are stored as JSON Lines files.
 
 ### Resolution File Fields
 * `id`: `str` (unique id given source, maps to `id` in Question File Field)
-* `datetime`: `str` (UTC date like `2022-05-02T05:00:00+00:00`) 
+* `date`: `str` (date like `2022-05-02`) 
 * `value`: `Any` (float for prediction markets, list of str for wikidata, ...)
 
