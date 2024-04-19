@@ -23,5 +23,5 @@ These files are stored as JSON Lines files.
 * `freeze_datetime`: date the question was frozen at 0:00 UTC.
 * `value_on_freeze_datetime_explanation`: `str` what does the frozen value represent?
 * `human_prompt`: `str` a prompt that is exactly what human forecasters will be presented with.
-* `continual_resolution`: `bool` True if we will resolve this value when it's actually available versus on the $T+horizon$ date
+* `continual_resolution`: `bool` True if we will resolve this value when the data is actually available versus on the $T+horizon$ date
 * `forecast_horizons`: `list` of `int` that contains the horizons over which we want forecasts for this question
