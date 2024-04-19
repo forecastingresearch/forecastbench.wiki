@@ -2,13 +2,11 @@
 
 We get data from various sources every night, beginning at 12AM UTC.
 
-For every source that we get data from, we create two output files:
-1. Question File: `<<source>>_questions.jsonl`
-1. Resolution File: `<<source>>_resolutions.jsonl`
+For every source that we get data from, we create a question file named `<<source>>_questions.jsonl`.
 
-Where `<<source>>` is the source of the questions (e.g. `manifold`, `wikidata_head_of_state_gov`, ...).
+We also store data that is pertinent to the resolution of the questions contained in the aforementioned file. The way that data is stored is source-dependent.
 
-These files are stored as JSON Lines files.
+All files are stored as JSON Lines files.
 
 ### Question File Fields
 * `id`: `str` (unique id given source)
@@ -22,9 +20,3 @@ These files are stored as JSON Lines files.
 * `resolution_datetime`: `str` or `"N/A"` (UTC date like `2022-05-02T05:00:00+00:00`) 
 * `continual_resolution`: `bool` True if we will resolve this value when it's actually available versus on the $T+horizon$ date
 * `forecast_horizons`: `list` of `int` that contains the horizons over which we want forecasts for this question
-
-### Resolution File Fields
-* `id`: `str` (unique id given source, maps to `id` in Question File Field)
-* `date`: `str` (date like `2022-05-02`) 
-* `value`: `Any` (float for prediction markets, list of str for wikidata, ...)
-
