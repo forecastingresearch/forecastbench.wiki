@@ -2,6 +2,8 @@
 
 [Project Level Decisions](./Project-level-decisions)
 
+[Human prompt templates](./Human-Prompt)
+
 ### Workflow
 
 Steps in order of the Google Cloud Workflow
