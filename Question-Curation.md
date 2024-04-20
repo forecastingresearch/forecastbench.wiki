@@ -8,6 +8,8 @@ This step will create one output file: the Question File: `questions.ISO_DATE.js
 
 These files are stored as JSON Lines files.
 
+
+### Selection
 We're selecting 1000 questions for LLMs and 200 for humans. The questions for huamns are a subset of the LLM questions.
 
 We select the same number of questions from each source. From each source, we select the same number of regular questions as we do combo questions.
