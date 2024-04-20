@@ -65,8 +65,8 @@ _{FRED/DBnomics} is an online database of economic and related indicators. Youâ€
 * **Data history**: {`url`}
 * **Resolution criteria:** {`resolution_criteria`}
 
-* **Last recorded price:** {`value_on_freeze_datetime`}
-* **Time of last recorded price:** {`freeze_datetime`}
+* **Value on freeze datetime (Last recorded value):** {`value_on_freeze_datetime`}
+* **Freeze datetime (Time of last recorded value):** {`freeze_datetime`}
 
 **Resolution date(s):** { $T$ + `forecast_horizons`} at 11:59:59PM UTC
 
