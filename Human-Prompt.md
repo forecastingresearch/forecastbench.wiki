@@ -70,7 +70,7 @@ _{FRED/DBnomics} is an online database of economic and related indicators. Youâ€
 
 **Resolution date(s):** { $T$ + `forecast_horizons`} at 11:59:59PM UTC
 
-NYT
+# NYT
 The New York Times tracks how often certain keywords are used in their most popular stories. Youâ€™re going to predict the future popularity of the keyword described in the question below.
 
 **{`question`}**
