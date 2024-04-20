@@ -2,11 +2,21 @@
 
 We want to select questions from our question bank every day.
 
-The question set will be frozen on day $T-14$. On this day, the questions will be distributed to humans. On day $T$, the same set of questions will be distributed to LLMs at 0:00 UTC. They will produce forecasts by day $T$ at 23:59:59 UTC.
+The question set will be frozen on day $T-7$. On this day, the questions will be distributed to humans. On day $T$, the same set of questions will be distributed to LLMs at 0:00 UTC. Human and LLM forecasts will be due by 23:59:59 UTC on day $T$.
 
 This step will create one output file: the Question File: `questions.ISO_DATE.jsonl`. A soft link called `questions.latest.jsonl` will always point to the current distributed version of the question file that LLMs should use.
 
 These files are stored as JSON Lines files.
+
+We're selecting 1000 questions for LLMs and 200 for humans. The questions for huamns are a subset of the LLM questions.
+
+We select the same number of questions from each source. From each source, we select the same number of regular questions as we do combo questions.
+
+To start, we only ask for combined probabilities of two questions at a time. Each combo question is actually 4 questions:
+* P(Q1 AND Q2)
+* P(Q1 AND ¬Q2)
+* P(¬Q1 AND Q2)
+* P(¬Q1 AND ¬Q2)
 
 ### Question Fields
 * `id`: `str` (unique id given `source`/`combination_of`)
