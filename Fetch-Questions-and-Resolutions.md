@@ -19,4 +19,4 @@ All files are stored as JSON Lines files.
 * `resolved`: `bool`
 * `resolution_datetime`: `str` or `"N/A"` (UTC date like `2022-05-02T05:00:00+00:00`) 
 * `continual_resolution`: `bool` True if we will resolve this value when it's actually available versus on the $T+horizon$ date
-* `forecast_horizons`: `list` of `int` that contains the horizons over which we want forecasts for this question
+* `forecast_horizons`: `list` of `int` that contains the horizons (in days) over which we want forecasts for this question
