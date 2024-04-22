@@ -31,9 +31,9 @@ To start, we only ask for combined probabilities of two questions at a time. Eac
 * `close_datetime`: `str` or `"N/A"` (UTC date like `2022-05-02T05:00:00+00:00`)  
 * `url`: `str` (where the resolution value is found; using this to generate the resolution criteria)
 * `resolution_criteria`: This is _our_ resolution criteria, showing how forecasts will be evaluated for each `source`.
-* `value_on_freeze_datetime`: The value of the market or comparison value the day the question was frozen at 0:00 UTC.
+* `value_at_freeze_datetime`: The value of the market or comparison value the day the question was frozen at 0:00 UTC.
+* `value_at_freeze_datetime_explanation`: `str` what does the frozen value represent?
 * `freeze_datetime`: date the question was frozen at 0:00 UTC.
-* `value_on_freeze_datetime_explanation`: `str` what does the frozen value represent?
 * `human_prompt`: `str` a prompt that is exactly what human forecasters will be presented with.
 * `continual_resolution`: `bool` True if we will resolve this value when the data is actually available versus on the $T+horizon$ date
 * `forecast_horizons`: `list` of `int` that contains the horizons over which we want forecasts for this question
