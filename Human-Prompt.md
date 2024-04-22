@@ -82,3 +82,12 @@ The New York Times tracks how often certain keywords are used in their most popu
 * **Time of last recorded price:** {`freeze_datetime`}
 
 **Resolution date(s):** { $T$ + `forecast_horizons`} at 11:59:59PM UTC
+
+# Combination/permutation questions
+_Below, you'll see two probability questions. We're going to ask you to predict the probability that both will happen, that one will happen but not the other, and that neither will happen._
+
+## First question:
+{`human_prompt` for first question}
+
+## Second question:
+{`human_prompt` for second question}
