@@ -27,7 +27,7 @@ To start, we only ask for combined probabilities of two questions at a time. Eac
 * `question`: `str` or `"N/A"` (if `"N/A"`, `combination_of` must be provided)
 * `background`: `str` or `"N/A"`
 * `source_resolution_criteria`: `str` or `"N/A"` (the resolution criteria provided by the source)
-* `source_begin_datetime`: `str` or `"N/A"` (UTC date like `2022-05-02T05:00:00+00:00`) 
+* `begin_datetime`: `str` or `"N/A"` (UTC date like `2022-05-02T05:00:00+00:00`) 
 * `close_datetime`: `str` or `"N/A"` (UTC date like `2022-05-02T05:00:00+00:00`)  
 * `url`: `str` (where the resolution value is found; using this to generate the resolution criteria)
 * `resolution_criteria`: This is _our_ resolution criteria, showing how forecasts will be evaluated for each `source`.
