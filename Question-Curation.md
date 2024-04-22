@@ -24,7 +24,7 @@ To start, we only ask for combined probabilities of two questions at a time. Eac
 * `id`: `str` (unique id given `source`/`combination_of`)
 * `source`: `str` or `"N/A"` (if `"N/A"`, `combination_of` must be provided)
 * `combination_of`: `list` or `"N/A"` (`list` of `dict`, where each `dict` is a valid question as defined herein) (if `"N/A"`, `source` must be provided)
-* `question`: `str`
+* `question`: `str` or `"N/A"` (if `"N/A"`, `combination_of` must be provided)
 * `background`: `str` or `"N/A"`
 * `source_resolution_criteria`: `str` or `"N/A"` (the resolution criteria provided by the source)
 * `source_begin_datetime`: `str` or `"N/A"` (UTC date like `2022-05-02T05:00:00+00:00`) 
