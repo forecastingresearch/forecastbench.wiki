@@ -21,7 +21,7 @@ To start, we only ask for combined probabilities of two questions at a time. Eac
 * P(¬Q1 AND ¬Q2)
 
 ### Question Fields
-* `id`: `str` (unique id given `source`/`combination_of`)
+* `id`: `str` or `list` (unique id given `source`. a string if a single question. a list if combination question.)
 * `source`: `str` or `"N/A"` (if `"N/A"`, `combination_of` must be provided)
 * `combination_of`: `list` or `"N/A"` (`list` of `dict`, where each `dict` is a valid question as defined herein) (if `"N/A"`, `source` must be provided)
 * `question`: `str` or `"N/A"` (if `"N/A"`, `combination_of` must be provided)
