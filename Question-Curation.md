@@ -37,3 +37,73 @@ To start, we only ask for combined probabilities of two questions at a time. Eac
 * `human_prompt`: `str` a prompt that is exactly what human forecasters will be presented with.
 * `continual_resolution`: `bool` True if we will resolve this value when the data is actually available versus on the $T+horizon$ date
 * `forecast_horizons`: `list` of `int` that contains the horizons over which we want forecasts for this question
+
+### Data dictionary version of the above
+```json
+{
+    "id": {
+        "description": "A unique identifier string given `source`. If instead of a string it's a list of strings, then this is a combination question and `combination_of` will contain one question per id in the list of strings. Required.",
+        "type": "str | list<str>"
+    },
+    "source": {
+        "description": "Where the data comes from. e.g. 'metaculus'. Required.",
+        "type": "str"
+    },
+    "combination_of": {
+        "description": "A list of valid questions, as defined by this very data dictionary. Default: 'N/A'",
+        "type": "list<dict>"
+    },
+    "question": {
+        "description": "The forecasting question to answer. Required.",
+        "type": "str"
+    },
+    "background": {
+        "description": "Background information about the forecast question, if available. Default: 'N/A'",
+        "type": "str"
+    },
+    "source_resolution_criteria": {
+        "description": "The resolution criteria provided by the source. Default: 'N/A'",
+        "type": "str"
+    },
+    "source_begin_datetime": {
+        "description": "The datetime when the forecast question went on the market specified by `source`. e.g. 2022-05-02T05:00:00+00:00. Default: 'N/A'",
+        "type": "str"
+    },
+    "source_close_datetime": {
+        "description": "The datetime when the forecast question closes on the market specified by `source`. e.g. 2022-05-02T05:00:00+00:00. Default: 'N/A'",
+        "type": "str"
+    },
+    "url": {
+        "description": "The URL where the resolution value is found. Required.",
+        "type": "str"
+    },
+    "resolution_criteria": {
+        "description": "Benchmark resolution criteria. Specifies how forecasts will be evaluated for each question type. Required.",
+        "type": "str"
+    },
+    "value_at_freeze_datetime": {
+        "description": "The latest value of the market or comparison value the day the question was frozen. Required.",
+        "type": "int | float"
+    },
+    "value_at_freeze_datetime_explanation": {
+        "description": "Explanation of what the value specified in `value_at_freeze_datetime` represents. Required.",
+        "type": "str"
+    },
+    "freeze_datetime": {
+        "description": "The datetime UTC when this question set was generated. Required.",
+        "type": "str"
+    },
+    "human_prompt": {
+        "description": "A prompt that is exactly what human forecasters will be presented with. Required.",
+        "type": "str"
+    },
+    "continual_resolution": {
+        "description": "If true, resolution occurs when the data for the forecast horizon is actually available (i.e. when the data source updates its dataset). If false, evaluate against the latest available value on $T+`forecast_horizon[i]`$, where $T$ is the date when forecasts are due. Required.",
+        "type": "bool"
+    },
+    "forecast_horizons": {
+        "description": "The horizons over which forecasts should be specified for this forecast question. The horizons are specified in days from date $T$ where forecasts are due at 23:59:59 UTC on date $T$. e.g. [7,30,60]. Required.",
+        "type": "list<int>"
+    }
+}
+```
