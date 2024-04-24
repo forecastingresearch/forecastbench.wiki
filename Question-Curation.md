@@ -83,7 +83,7 @@ To start, we only ask for combined probabilities of two questions at a time. Eac
     },
     "value_at_freeze_datetime": {
         "description": "The latest value of the market or comparison value the day the question was frozen. Required.",
-        "type": "int | float"
+        "type": "str"
     },
     "value_at_freeze_datetime_explanation": {
         "description": "Explanation of what the value specified in `value_at_freeze_datetime` represents. Required.",
