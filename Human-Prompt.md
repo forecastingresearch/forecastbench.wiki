@@ -39,7 +39,7 @@ _The Armed Conflict Location & Event Data Project (ACLED) collects real-time dat
 * **Last recorded value:** {`value_on_freeze_datetime`}
 * **Time of last recorded value:** {`freeze_datetime`}
 
-**Resolution date(s):** { $T$ + `forecast_horizons`} at 11:59:59PM UTC
+**Resolution date(s):** { $T$ + `forecast_horizons`}
 
 ***
 
