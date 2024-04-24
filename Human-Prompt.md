@@ -20,7 +20,7 @@ _For the following question, we’re asking you to predict the outcome of a pred
 
 **Resolution date(s):** { $T$ + `forecast_horizons`} at 11:59:59PM UTC
 
-In other words, **what will the community prediction for “{`question`}” on {`INFER/Metaculus/Manifold…`} be on { $T$ + `forecast_horizons`} at 11:59:59PM UTC?**
+In other words, **what will the community prediction for “{`question`}” on {`INFER/Metaculus/Manifold…`} be at the following resolution dates?**
 
 
 ***
