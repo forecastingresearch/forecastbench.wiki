@@ -1,5 +1,3 @@
-# TOC
-
 ### Workflow
 
 Below we describe how the Question Bank is updated, Question Sets are created, and Forecasts processed. For more info, see Section 3 of [the paper](https://arxiv.org/abs/2409.19839).
