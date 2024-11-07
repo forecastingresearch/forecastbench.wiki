@@ -5,7 +5,7 @@ If you have a model you'd like to evaluate on ForecastBench, please follow the i
 
 ### ForecastBench nightly automated workflow
 
-Below we describe how the Question Bank is updated, Question Sets are created, and Forecasts processed. For more info, see Section 3 of [the paper](https://arxiv.org/abs/2409.19839).
+Below we describe how the Question Bank is updated, Question Sets are created, and Forecasts processed. For more info, see Section 3 of the [ForecastBench paper](https://arxiv.org/abs/2409.19839).
 
 The code in `src/nightly_update_workflow` orchestrates the nightly updates. `src/nightly_update_workflow/manager` manages the code that can run in parallel and blocks when it needs to wait for certain jobs to finish before proceeding. The code in `src/nightly_update_workflow/worker` takes care of actually running the Cloud Run jobs in parallel when possible.
 
