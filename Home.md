@@ -1,3 +1,8 @@
+### Participating on ForecastBench
+
+If you have a model you'd like to evaluate on ForecastBench, please follow the instructions outlined [here](./4.-Participating-on-ForecastBench).
+
+
 ### Workflow
 
 Below we describe how the Question Bank is updated, Question Sets are created, and Forecasts processed. For more info, see Section 3 of [the paper](https://arxiv.org/abs/2409.19839).
@@ -21,7 +26,5 @@ At midnight UTC we pull new questions from our data sources and store them in th
 [3. Question Curation](./3.-Question-Curation)
 
 #### Starting on 2024-07-21, every 2 weeks (Sunday) by 23:59:59 UTC
-
-[4. Participating on ForecastBench](./4.-Participating-on-ForecastBench)
 
 Resolve & Generate Leaderboard
