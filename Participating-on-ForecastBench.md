@@ -66,7 +66,7 @@ Forecasts sets should be in JSON format and named like: `<<forecast_due_date>>.<
 
 Each organization will provide one forecast set per forecasting model.
 
-The forecast set is an **ARRAY** of JSON objects.
+The forecast set is an **ARRAY** of JSON objects. Each JSON object represents a single forecast, described in the [section above](#3-forecasts-to-provide). So, for a standard market question, you'll have one forecast object in the forecast set array, and for a data source combo question you'll provide 32 such objects.
 
 Each JSON object is described below:
 ```json
