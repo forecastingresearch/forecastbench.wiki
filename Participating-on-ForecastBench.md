@@ -92,7 +92,7 @@ Each JSON object is described below:
         "type": "string"
     },
     "direction": {
-        "description": "If `id` is a string, the value here should be `null`. If `id` has an array value, then this is a forecast on a combination question and the value here should be an array of the same length as `id`. Each entry is an integer in {-1, 1}. If the value is 1, it means the forecast is in the normal direction of the question. If the value is -1, it means the forecast is for the negated question. e.g. if `id` is an array of length 2, where Q1 corresponds to the first entry of the array in `id` and Q2 corresponds to the second entry, to provide the forecast for P(¬Q1 AND Q2), the value for `direction` would be [-1, 1]. All possible values are: [1,1], [-1,1], [1,-1], [-1,-1], corresponding to the 4 binary permutations of the two questions in the `id` array. Default: null. Required.",
+        "description": "If `id` is a string, the value here should be `null`. If `id` has an array value, then this is a forecast on a combination question and the value here should be an array of the same length as `id`. Each entry is an integer in {-1, 1}. If the value is 1, it means the forecast is in the normal direction of the question. If the value is -1, it means the forecast is for the negated question. e.g. if `id` is an array of length 2, where Q1 corresponds to the first entry of the array in `id` and Q2 corresponds to the second entry, to provide the forecast for P(¬Q1 AND Q2), the value for `direction` would be [-1, 1]. All possible values are: [1,1], [-1,1], [1,-1], [-1,-1], corresponding to the 4 Boolean combinations of the two questions in the `id` array. Default: null. Required.",
         "type": "array<number> | null"
     }
 }
