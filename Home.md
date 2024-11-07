@@ -24,6 +24,6 @@ At midnight UTC we pull new questions from our data sources and store them in th
 
 #### Starting on 2024-07-21, every 2 weeks (Sunday) by 23:59:59 UTC
 
-[4. Pull Human and LLM Forecasts](./4.-Pull-Human-and-LLM-Forecasts)
+[4. Participating on ForecastBench](./4.-Participating-on-ForecastBench)
 
 Resolve & Generate Leaderboard
