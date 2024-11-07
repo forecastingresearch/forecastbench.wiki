@@ -19,7 +19,7 @@ At midnight UTC we pull new questions from our data sources and store them in th
 
 [2. Update Metadata](./2.-Update-Metadata)
 
-[3. Resolve & Generate Leaderboard](3.-Resolve-and-Generate-Leaderboard)
+[3. Resolve & Update Leaderboard](3.-Resolve-and-Update-Leaderboard)
 
 #### Starting on 2024-07-21, every 2 weeks (Sunday) - 10 days at 0:00 UTC
 
