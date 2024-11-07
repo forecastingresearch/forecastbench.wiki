@@ -1,16 +1,63 @@
 ### Intro
 
+We're happy you're thinking about participating on ForecastBench. This page describes the steps to follow to successfully submit forecasts to the benchmark!
+
+### 1. Contact Us
+
 To participate on ForecastBench, a team must contact [benchmark@forecastingresearch.org](mailto:benchmark@forecastingresearch.org) with the list of email addresses that should be allowed to upload their team's forecasts.
 
-In response, they'll be provided a folder on a GCP Cloud Storage bucket to which they should upload their forecast set. To be considered for the leaderboard, the forecast set must have a timestamp on or before 23:59:59 UTC on the forecast due date.
+In response, they'll be provided
+1. a folder on a GCP Cloud Storage bucket to which they should upload their forecast set, and
+1. the next forecast due date (every two weeks starting 2024-07-21).
+
+### 2. At 0:00 UTC on the forecast due date
+
+Navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets to download the latest Question Set.
+
+The Question Set is described by the data dictionary on the [Question Curation page](3.-Question-Curation#question-set-data-dictionary).
+
+### Forecasts to provide
+
+The forecasts to provide vary, depending on the info in the question object of each question in the question set.
+
+#### Standard questions from _Market_ sources
+These questions have a string value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. 
+
+You should provide the forecast for the final outcome of the question. Hence, you are to provide 1 forecast for each such question in the forecast set.
+
+#### Standard questions from _Data_ sources
+These questions have a string value for the `"id"` field and an array of 8 values for the `"resolution_dates"` field. The resolution dates range from 7 days to 10 years into the future from the forecast due date.
+
+You should provide the forecast for the outcome of the question at each resolution date. Hence, you are to provide 8 forecasts for each such question in the forecast set.
+
+#### Combo questions from _Market_ sources
+These questions have an array value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. The questions referenced by the values in the array in the `"id"` field are in the `"combination_of"` field.
+
+At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
+
+You are to provide a forecast for the Boolean combinations of the $2$ questions. Hence, you are to provide 4 forecasts for each such question in the forecast set:
+* $P(Q_1 \land Q_2)$
+* $P(Q_1 \land \neg Q_2)$
+* $P(\neg Q_1 \land Q_2)$
+* $P(\neg Q_1 \land \neg Q_2)$
+
+where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second.
+
+#### Combo questions from _Data_ sources
+
+
+
+### Submitted forecast set data dictionary
+
+To be considered for the leaderboard, the forecast set must have a timestamp on or before 23:59:59 UTC on the forecast due date. 
 
 Forecasts sets should be in JSON format and named like: `<<forecast_due_date>>.<<organization>>.<<model>>.json`.
 
 Each organization will provide one forecast set per forecasting model.
 
-### Submitted forecast set data dictionary
+The forecast set is an **ARRAY** of JSON objects.
 
-The forecast set is an array of JSON objects. Each JSON object is described below:
+Each JSON object is described below:
 ```json
 {
     "id": {
