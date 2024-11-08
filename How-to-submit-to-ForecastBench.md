@@ -62,7 +62,7 @@ Hence you are to provide **32 forecasts** for each such question.
 
 To be considered for the leaderboard, the forecast set must have a timestamp on or before 23:59:59 UTC on the forecast due date. 
 
-Forecasts sets should be in JSON format and named like: `<<forecast_due_date>>.<<organization>>.<<model>>.json`.
+Forecast sets should be in JSON format and named like: `<<forecast_due_date>>.<<organization>>.<<model>>.json`.
 
 Each organization will provide one forecast set per forecasting model.
 
