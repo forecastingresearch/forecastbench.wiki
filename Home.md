@@ -26,6 +26,3 @@ At midnight UTC we pull new questions from our data sources and store them in th
 <img width="513" alt="Screenshot 2024-11-07 at 10 35 38" src="https://github.com/user-attachments/assets/92f96f07-ecb6-49ef-a65a-ac605be9743e">
 
 [4. Question Curation](./4.-Question-Curation)
-
-#### Starting on 2024-07-21, every 2 weeks (Sunday) by 23:59:59 UTC
-
