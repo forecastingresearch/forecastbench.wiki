@@ -84,7 +84,7 @@ Each JSON object is described below:
         "type": "number"
     },
     "resolution_date": {
-        "description": "The resolution date this forecast corresponds to. e.g. '2025-01-01'. Required.",
+        "description": "The resolution date this forecast corresponds to. e.g. '2025-01-01'. `null` for market questions. Required.",
         "type": "string | null"
     },
     "reasoning": {
