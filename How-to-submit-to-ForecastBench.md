@@ -8,7 +8,7 @@ To participate on ForecastBench, a team must contact [forecastbench@forecastingr
 
 In response, they'll be provided
 1. a folder on a GCP Cloud Storage bucket to which they should upload their forecast set, and
-1. the next forecast due date (every two weeks starting 2024-07-21).
+1. the next forecast due date (every two weeks starting 2025-03-02).
 
 ### 2. At 0:00 UTC on the forecast due date
 
