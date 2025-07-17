@@ -1,6 +1,6 @@
 ### Intro
 
-We're happy you're thinking about participating on ForecastBench. This page describes the steps to follow to successfully submit forecasts to the benchmark!
+👋 We're happy you're thinking about participating on ForecastBench! This page describes the steps to follow to successfully submit forecasts to the benchmark!
 
 ### 1. Contact Us
 
@@ -8,21 +8,25 @@ To participate on ForecastBench, a team must contact [forecastbench@forecastingr
 
 In response, they'll be provided
 1. a folder on a GCP Cloud Storage bucket to which they should upload their forecast set, and
-1. the next forecast due date (every two weeks starting 2025-03-02).
+1. the next _forecast due date_ (every two weeks starting 2025-03-02).
 
 💡 When you receive the response email, ensure you can log into GCP and upload a test file to your bucket to ensure the process goes smoothly. Feel free to reach out with any followup questions.
 
-### 2. At 0:00 UTC on the forecast due date
+### 2. At 0:00 UTC on the _forecast due date_
 
 Navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets to download the latest Question Set.
 
-The Question Set is described by the data dictionary on the [Question Curation page](4.-Question-Curation#question-set-data-dictionary).
+The Question Set is described by the data dictionary on the [Question Curation page](../4.-Question-Curation#question-set-data-dictionary).
 
 ### 3. Forecasts to provide
 
 The forecasts to provide vary, depending on the info in the question object of each question in the question set.
 
-#### Standard questions from _Market_ sources
+⚠️ For your model to be included on the leaderboard, it must provide forecasts for at least 95% of all questions.
+
+⚠️ Any missing forecasts will be imputed a forecast value of $0.5$.
+
+#### 3.a. Standard questions from _Market_ sources
 These questions have a string value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. 
 
 You should provide the forecast for the final outcome of the question. Hence, you are to provide **1 forecast** for each such question in the forecast set.
