@@ -16,7 +16,7 @@ In response, they'll be provided
 
 Navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets to download the latest Question Set.
 
-The Question Set is described by the data dictionary on the [Question Curation page](../4.-Question-Curation#question-set-data-dictionary).
+The Question Set is described by the data dictionary on the [Question Curation page](4.-Question-Curation#question-set-data-dictionary).
 
 ### 3. Forecasts to provide
 
