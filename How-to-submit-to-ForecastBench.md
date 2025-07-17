@@ -1,6 +1,6 @@
 ### Intro
 
-👋 We're happy you're thinking about participating on ForecastBench! This page outlines the steps to follow to successfully submit forecasts to the benchmark!
+👋 We're happy you're thinking about participating on ForecastBench! This page describes the steps to follow to successfully submit forecasts to the benchmark!
 
 ### 1. Contact Us
 
@@ -28,12 +28,15 @@ The forecasts to provide vary, depending on the info in the question object of e
 
 ### 3.a. Standard questions
 
-#### 3.a.1 Standard questions from _Market_ sources
-These questions have a string value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. 
+Standard questions are your regular-format binary questions. Contrary to combination questions, covered in section 3.b., they have a string value for the `"id"` field.
+
+#### 3.a.1 _Market_
+
+Standard market questions have an `"N/A"` value for the `"resolution_dates"` field.
 
 You should provide the forecast for the final outcome of the question. Hence, you are to provide **1 forecast** for each such question in the forecast set.
 
-An example response to a standard market question looks like:
+An example response to a standard market question looks like:👀
 ```json
 {
   "id": "14364",
@@ -50,7 +53,7 @@ These questions have a string value for the `"id"` field and an array of up to 8
 
 You should provide the forecast for the outcome of the question at _each_ resolution date. Hence, you are to provide as many forecasts as there are resolution dates (most typically **8 forecasts**) for each such question in the forecast set.
 
-An example response to a standard dataset question looks like:
+An example response to a standard dataset question looks like:👀
 ```json
 {
     "id": "WFC",
