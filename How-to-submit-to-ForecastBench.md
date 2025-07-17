@@ -26,17 +26,21 @@ The forecasts to provide vary, depending on the info in the question object of e
 
 ⚠️ Any missing forecasts will be imputed a forecast value of $0.5$.
 
-#### 3.a. Standard questions from _Market_ sources
+### 3.a. Standard questions
+
+#### 3.a.1 Standard questions from _Market_ sources
 These questions have a string value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. 
 
 You should provide the forecast for the final outcome of the question. Hence, you are to provide **1 forecast** for each such question in the forecast set.
 
-#### Standard questions from _Data_ sources
+#### 3.a.2 Standard questions from _Data_ sources
 These questions have a string value for the `"id"` field and an array of 8 values for the `"resolution_dates"` field. The resolution dates range from 7 days to 10 years into the future from the forecast due date.
 
 You should provide the forecast for the outcome of the question at each resolution date. Hence, you are to provide **8 forecasts** for each such question in the forecast set.
 
-#### Combo questions from _Market_ sources
+### 3.b. Combination questions
+
+#### 3.b.1 Combination questions from _Market_ sources
 These questions have an array value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. The questions referenced by the values in the array in the `"id"` field are in the `"combination_of"` field.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
@@ -49,7 +53,7 @@ You are to provide a forecast for the Boolean combinations of the $2$ questions.
 
 where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second.
 
-#### Combo questions from _Data_ sources
+#### 3.b.2 Combination questions from _Data_ sources
 These questions have an array value for the `"id"` field and an array of 8 values for the `"resolution_dates"` field. The resolution dates range from 7 days to 10 years into the future from the forecast due date.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
