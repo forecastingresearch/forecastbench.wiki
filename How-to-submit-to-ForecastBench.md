@@ -10,6 +10,8 @@ In response, they'll be provided
 1. a folder on a GCP Cloud Storage bucket to which they should upload their forecast set, and
 1. the next forecast due date (every two weeks starting 2025-03-02).
 
+💡 When you receive the response email, ensure you can log into GCP and upload a test file to your bucket to ensure the process goes smoothly. Feel free to reach out with any followup questions.
+
 ### 2. At 0:00 UTC on the forecast due date
 
 Navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets to download the latest Question Set.
