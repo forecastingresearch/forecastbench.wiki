@@ -33,10 +33,51 @@ These questions have a string value for the `"id"` field and an `"N/A"` value fo
 
 You should provide the forecast for the final outcome of the question. Hence, you are to provide **1 forecast** for each such question in the forecast set.
 
-#### 3.a.2 Standard questions from _Data_ sources
-These questions have a string value for the `"id"` field and an array of 8 values for the `"resolution_dates"` field. The resolution dates range from 7 days to 10 years into the future from the forecast due date.
+An example response to a standard market question looks like:
+```json
+{
+  "id": "14364",
+  "source": "metaculus",
+  "forecast": 0.32,
+  "resolution_date": null,
+  "reasoning": "<<insert model reasoning (optional)>>",
+  "direction": null
+}
+```
 
-You should provide the forecast for the outcome of the question at each resolution date. Hence, you are to provide **8 forecasts** for each such question in the forecast set.
+#### 3.a.2 Standard questions from _Data_ sources
+These questions have a string value for the `"id"` field and an array of up to 8 values for the `"resolution_dates"` field. The resolution dates, which are dependent on the frequency of dataset updates, range from 7 days to 10 years into the future from the forecast due date.
+
+You should provide the forecast for the outcome of the question at _each_ resolution date. Hence, you are to provide as many forecasts as there are resolution dates (most typically **8 forecasts**) for each such question in the forecast set.
+
+An example response to a standard dataset question looks like:
+```json
+{
+    "id": "WFC",
+    "source": "yfinance",
+    "forecast": 0.53,
+    "resolution_date": "2025-03-09",
+    "reasoning": "<<insert model reasoning (optional)>>",
+    "direction": null
+},
+{
+    "id": "WFC",
+    "source": "yfinance",
+    "forecast": 0.55,
+    "resolution_date": "2025-04-01",
+    "reasoning": "<<insert model reasoning (optional)>>",
+    "direction": null
+},
+{
+  "id": "WFC",
+  "source": "yfinance",
+  "forecast": 0.57,
+  "resolution_date": "2025-05-31",
+  "reasoning": "<<insert model reasoning (optional)>>",
+  "direction": null
+},
+...
+```
 
 ### 3.b. Combination questions
 
