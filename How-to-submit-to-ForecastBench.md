@@ -12,7 +12,17 @@ In response, they'll be provided
 
 💡 When you receive the response email, ensure you can log into GCP and upload a test file to your bucket to ensure the process goes smoothly. Feel free to reach out with any followup questions.
 
-# 2. At 0:00 UTC on the _forecast due date_
+# 2. Prepare your code
+
+Ensure your code runs correctly _before_ the forecast due date. Unfortunately, we won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works well beforehand.
+
+Follow the steps below using a previously-released question set to ensure you know how to successfully create a forecast set.
+
+⚠️ For your model to be included on the leaderboard, it must provide forecasts for at least 95% of all questions.
+
+⚠️ Any missing forecasts will be imputed a forecast value of $0.5$.
+
+# 3. At 0:00 UTC on the _forecast due date_
 
 Navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets to download the latest Question Set.
 
@@ -32,7 +42,7 @@ question_set_name = data["question_set"]
 df = pd.DataFrame(data["questions"])
 ```
 
-# 3. Forecasts to provide
+# 4. Forecasts to provide
 
 There are two general types of questions in the Question Set:
 1. Standard questions
@@ -47,15 +57,11 @@ df_standard = df[~combo_mask]
 df_combo = df[combo_mask]
 ```
 
-⚠️ For your model to be included on the leaderboard, it must provide forecasts for at least 95% of all questions.
-
-⚠️ Any missing forecasts will be imputed a forecast value of $0.5$.
-
-## 3.a. Standard questions
+## 4.1. Standard questions
 
 Standard questions are regular-format binary questions. 
 
-### 3.a.1 Standard _market_ questions
+### 4.1.1 Standard _market_ questions
 
 To get the set of standard market questions, filter the dataframe to market sources:
 ```python
@@ -82,7 +88,7 @@ For all questions in `df_standard_market`, you should provide the forecast for t
 }
 ```
 
-### 3.a.2 Standard _dataset_ questions
+### 4.1.2 Standard _dataset_ questions
 
 To get the set of standard dataset questions, filter the dataframe by dataset sources:
 ```python
@@ -120,9 +126,9 @@ For all questions in `df_standard_dataset`, you should provide the forecast for 
 }
 ```
 
-## 3.b. Combination questions
+## 4.2. Combination questions
 
-### 3.b.1 Combination questions from _Market_ sources
+### 4.2.1 Combination questions from _Market_ sources
 These questions have an array value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. The questions referenced by the values in the array in the `"id"` field are in the `"combination_of"` field.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
@@ -135,7 +141,7 @@ You are to provide a forecast for the Boolean combinations of the $2$ questions.
 
 where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second.
 
-### 3.b.2 Combination questions from _Data_ sources
+### 4.2.2 Combination questions from _Data_ sources
 These questions have an array value for the `"id"` field and an array of 8 values for the `"resolution_dates"` field. The resolution dates range from 7 days to 10 years into the future from the forecast due date.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
@@ -150,7 +156,7 @@ where $Q_1$ corresponds to the first entry of the array in the `"id"` field and 
 
 Hence you are to provide **32 forecasts** for each such question.
 
-# 4. Submitted forecast set data dictionary
+# 5. Submitted forecast set data dictionary
 
 To be considered for the leaderboard, the forecast set must have a timestamp on or before 23:59:59 UTC on the forecast due date. 
 
