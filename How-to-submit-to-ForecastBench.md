@@ -18,7 +18,7 @@ Navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/m
 
 The Question Set is described by the data dictionary on the [Question Curation page](4.-Question-Curation#question-set-data-dictionary).
 
-After downloading the question set, read in the questions:
+Download the question set and read in the questions:
 ```python
 import json
 import pandas as pd
@@ -39,6 +39,13 @@ There are two general types of questions in the Question Set:
 1. Combination questions
 
 The forecasts to provide vary, depending on the type of question.
+
+To differentiate between the two question types, simply check to see if the `id` is an instance of a `list`:
+```python
+combo_mask = df["id"].apply(lambda x: isinstance(x, list))
+df_standard = df[~combo_mask]
+df_combo = df[combo_mask]
+```
 
 ⚠️ For your model to be included on the leaderboard, it must provide forecasts for at least 95% of all questions.
 
