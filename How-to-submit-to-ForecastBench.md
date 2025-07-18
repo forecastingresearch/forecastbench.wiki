@@ -18,7 +18,7 @@ Navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/m
 
 The Question Set is described by the data dictionary on the [Question Curation page](4.-Question-Curation#question-set-data-dictionary).
 
-Download the question set and read in the questions:
+After downloading the question set, read in the questions:
 ```python
 import json
 import pandas as pd
