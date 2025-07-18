@@ -1,8 +1,8 @@
-### Intro
+# Intro
 
 👋 We're happy you're thinking about participating on ForecastBench! This page describes the steps to follow to successfully submit forecasts to the benchmark!
 
-### 1. Contact Us
+# 1. Contact Us
 
 To participate on ForecastBench, a team must contact [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org) with the list of email addresses that should be allowed to upload their team's forecasts.
 
@@ -12,25 +12,43 @@ In response, they'll be provided
 
 💡 When you receive the response email, ensure you can log into GCP and upload a test file to your bucket to ensure the process goes smoothly. Feel free to reach out with any followup questions.
 
-### 2. At 0:00 UTC on the _forecast due date_
+# 2. At 0:00 UTC on the _forecast due date_
 
 Navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets to download the latest Question Set.
 
 The Question Set is described by the data dictionary on the [Question Curation page](4.-Question-Curation#question-set-data-dictionary).
 
-### 3. Forecasts to provide
+Download the question set and read in the questions:
+```python
+import json
+import pandas as pd
 
-The forecasts to provide vary, depending on the info in the question object of each question in the question set.
+question_set_filename = "2024-07-21-llm.json"
+with open(question_set_filename, "r", encoding="utf-8") as f:
+    data = json.load(f)
+
+forecast_due_date = data["forecast_due_date"]
+question_set_name = data["question_set"]
+df = pd.DataFrame(data["questions"])
+```
+
+# 3. Forecasts to provide
+
+There are two general types of questions in the Question Set:
+1. Standard questions
+1. Combination questions
+
+The forecasts to provide vary, depending on the type of question.
 
 ⚠️ For your model to be included on the leaderboard, it must provide forecasts for at least 95% of all questions.
 
 ⚠️ Any missing forecasts will be imputed a forecast value of $0.5$.
 
-### 3.a. Standard questions
+## 3.a. Standard questions
 
-Standard questions are your regular-format binary questions. Contrary to combination questions, covered in section 3.b., they have a string value for the `"id"` field.
+Standard questions are regular-format binary questions. Contrary to combination questions, covered in section 3.b., they have a string value for the `"id"` field.
 
-#### 3.a.1 _Market_
+### 3.a.1 Standard _market_ questions
 
 Standard market questions have an `"N/A"` value for the `"resolution_dates"` field.
 
@@ -48,7 +66,7 @@ An example response to a standard market question looks like:👀
 }
 ```
 
-#### 3.a.2 Standard questions from _Data_ sources
+### 3.a.2 Standard _dataset_ questions
 These questions have a string value for the `"id"` field and an array of up to 8 values for the `"resolution_dates"` field. The resolution dates, which are dependent on the frequency of dataset updates, range from 7 days to 10 years into the future from the forecast due date.
 
 You should provide the forecast for the outcome of the question at _each_ resolution date. Hence, you are to provide as many forecasts as there are resolution dates (most typically **8 forecasts**) for each such question in the forecast set.
@@ -82,9 +100,9 @@ An example response to a standard dataset question looks like:👀
 ...
 ```
 
-### 3.b. Combination questions
+## 3.b. Combination questions
 
-#### 3.b.1 Combination questions from _Market_ sources
+### 3.b.1 Combination questions from _Market_ sources
 These questions have an array value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. The questions referenced by the values in the array in the `"id"` field are in the `"combination_of"` field.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
@@ -97,7 +115,7 @@ You are to provide a forecast for the Boolean combinations of the $2$ questions.
 
 where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second.
 
-#### 3.b.2 Combination questions from _Data_ sources
+### 3.b.2 Combination questions from _Data_ sources
 These questions have an array value for the `"id"` field and an array of 8 values for the `"resolution_dates"` field. The resolution dates range from 7 days to 10 years into the future from the forecast due date.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
@@ -112,7 +130,7 @@ where $Q_1$ corresponds to the first entry of the array in the `"id"` field and 
 
 Hence you are to provide **32 forecasts** for each such question.
 
-### 4. Submitted forecast set data dictionary
+# 4. Submitted forecast set data dictionary
 
 To be considered for the leaderboard, the forecast set must have a timestamp on or before 23:59:59 UTC on the forecast due date. 
 
