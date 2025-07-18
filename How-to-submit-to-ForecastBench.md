@@ -83,11 +83,16 @@ For all questions in `df_standard_market`, you should provide the forecast for t
 ```
 
 ### 3.a.2 Standard _dataset_ questions
-These questions have a string value for the `"id"` field and an array of up to 8 values for the `"resolution_dates"` field. The resolution dates, which are dependent on the frequency of dataset updates, range from 7 days to 10 years into the future from the forecast due date.
 
-You should provide the forecast for the outcome of the question at _each_ resolution date. Hence, you are to provide as many forecasts as there are resolution dates (most typically **8 forecasts**) for each such question in the forecast set.
+To get the set of standard dataset questions, filter the dataframe by dataset sources:
+```python
+dataset_mask = df_standard["source"].isin(SOURCES["dataset"])
+df_standard_dataset = df_standard[dataset_mask]
+```
 
-An example response to a standard dataset question looks like:👀
+For all questions in `df_standard_dataset`, you should provide the forecast for the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. The number of resolution dates present (and hence the number of forecasts to provide) is determined by the frequency of release of the underlying series from which the question was generated.
+
+👀 An example response to a standard dataset question with 3 resolution dates would look like:
 ```json
 {
     "id": "WFC",
@@ -112,8 +117,7 @@ An example response to a standard dataset question looks like:👀
   "resolution_date": "2025-05-31",
   "reasoning": "<<insert model reasoning (optional)>>",
   "direction": null
-},
-...
+}
 ```
 
 ## 3.b. Combination questions
