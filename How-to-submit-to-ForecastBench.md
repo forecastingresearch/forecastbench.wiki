@@ -40,7 +40,7 @@ There are two general types of questions in the Question Set:
 
 The forecasts to provide vary, depending on the type of question.
 
-To differentiate between the two question types, simply check to see if the `id` is an instance of a `list`:
+To differentiate between the two question types, simply check to see if an entry in the `"id"` field is an instance of a `list`:
 ```python
 combo_mask = df["id"].apply(lambda x: isinstance(x, list))
 df_standard = df[~combo_mask]
@@ -53,15 +53,24 @@ df_combo = df[combo_mask]
 
 ## 3.a. Standard questions
 
-Standard questions are regular-format binary questions. Contrary to combination questions, covered in section 3.b., they have a string value for the `"id"` field.
+Standard questions are regular-format binary questions. 
 
 ### 3.a.1 Standard _market_ questions
 
-Standard market questions have an `"N/A"` value for the `"resolution_dates"` field.
+To get the set of standard market questions, filter the dataframe to market sources:
+```python
+SOURCES = {
+    "market": ["infer", "manifold", "metaculus", "polymarket"],
+    "dataset": ["acled", "dbnomics", "fred", "wikipedia", "yfinance"],
+}
 
-You should provide the forecast for the final outcome of the question. Hence, you are to provide **1 forecast** for each such question in the forecast set.
+market_mask = df_standard["source"].isin(SOURCES["market"])
+df_standard_market = df_standard[market_mask]
+```
 
-An example response to a standard market question looks like:👀
+For all questions in `df_standard_market`, you should provide the forecast for the final outcome of the question. Accordingly, standard market questions have an `"N/A"` value for the `"resolution_dates"` field.
+
+👀 An example forecast for a standard market question would look like:
 ```json
 {
   "id": "14364",
