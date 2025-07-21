@@ -265,7 +265,7 @@ For every combination question in `df_combination_market` from the snippet above
     ],
     "source": "manifold",
     "forecast": 0.05,
-    "resolution_date": "2030-01-02T07:59:00+00:00",
+    "resolution_date": null,
     "reasoning": null,
     "direction": [
         1,
@@ -279,7 +279,7 @@ For every combination question in `df_combination_market` from the snippet above
     ],
     "source": "manifold",
     "forecast": 0.62,
-    "resolution_date": "2030-01-02T07:59:00+00:00",
+    "resolution_date": null,
     "reasoning": null,
     "direction": [
         1,
@@ -293,7 +293,7 @@ For every combination question in `df_combination_market` from the snippet above
     ],
     "source": "manifold",
     "forecast": 0.09,
-    "resolution_date": "2030-01-02T07:59:00+00:00",
+    "resolution_date": null,
     "reasoning": null,
     "direction": [
         -1,
@@ -307,7 +307,7 @@ For every combination question in `df_combination_market` from the snippet above
     ],
     "source": "manifold",
     "forecast": 0.4734,
-    "resolution_date": "2030-01-02T07:59:00+00:00",
+    "resolution_date": null,
     "reasoning": null,
     "direction": [
         -1,
@@ -317,7 +317,7 @@ For every combination question in `df_combination_market` from the snippet above
 
 ```
 
-### 5.2.2 Standard _dataset_ questions: up to 32 forecasts
+### 5.2.2 Standard _dataset_ questions: $\le 32$ forecasts
 
 These questions have an array value for the `"id"` field and an array of 8 values for the `"resolution_dates"` field. The resolution dates range from 7 days to 10 years into the future from the forecast due date.
 
