@@ -12,6 +12,8 @@ In response, they'll be provided
 
 💡 When you receive the response email, ensure you can log into GCP and upload a test file to your bucket to ensure the process goes smoothly. Feel free to reach out with any followup questions.
 
+⚠️ We cannot guarantee a timely response on the forecast due date, so it would be best to test out your forecasting system and ask any questions before then.
+
 # 2. Prepare your code
 
 Ensure your code runs correctly _before_ the forecast due date. Unfortunately, we won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works well beforehand.
