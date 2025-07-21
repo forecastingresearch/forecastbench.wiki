@@ -155,12 +155,12 @@ For every question in `df_standard_market` from the snippet above, you should pr
 👀 An example forecast for a standard market question would look like:
 ```json
 {
-  "id": "14364",
-  "source": "metaculus",
-  "forecast": 0.32,
-  "resolution_date": null,
-  "reasoning": null,
-  "direction": null
+    "id": "14364",
+    "source": "metaculus",
+    "forecast": 0.32,
+    "resolution_date": null,
+    "reasoning": null,
+    "direction": null
 }
 ```
 
