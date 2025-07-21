@@ -46,35 +46,87 @@ df = pd.DataFrame(data["questions"])
 
 # 4. Forecasts to provide
 
-There are two general types of questions in the Question Set:
-1. Standard questions
-1. Combination questions
+There are two types of questions in the Question Set and two types of question sources:
+1. __question types__: standard and combination;
+1. __question sources__: market and dataset.
 
-The forecasts to provide vary, depending on the type of question.
+The number of forecasts to provide varies, depending on the type _and_ source of the question.
 
-To differentiate between the two question types, simply check to see if an entry in the `"id"` field is an instance of a `list`:
-```python
-combo_mask = df["id"].apply(lambda x: isinstance(x, list))
-df_standard = df[~combo_mask]
-df_combo = df[combo_mask]
-```
-
-## 4.1. Standard questions
-
-Standard questions are regular-format binary questions. 
-
-### 4.1.1 Standard _market_ questions
-
-To get the set of standard market questions, filter the dataframe to market sources:
+To differentiate between:
+1. __question types__: check to see if an entry in the `"id"` field is an instance of a `list`
+1. __question sources__: check to see what family the source belongs to
 ```python
 SOURCES = {
     "market": ["infer", "manifold", "metaculus", "polymarket"],
     "dataset": ["acled", "dbnomics", "fred", "wikipedia", "yfinance"],
 }
 
-market_mask = df_standard["source"].isin(SOURCES["market"])
-df_standard_market = df_standard[market_mask]
+# question type masks
+standard_mask = df["id"].apply(lambda x: isinstance(x, str))
+combination_mask = df["id"].apply(lambda x: isinstance(x, list))
+
+# question source masks
+market_mask = df["source"].isin(SOURCES["market"])
+dataset_mask = df["source"].isin(SOURCES["dataset"])
+
+df_standard_market = df[standard_mask & market_mask]
+df_standard_dataset = df[standard_mask & dataset_mask]
+df_combination_market = df[combination_mask & market_mask]
+df_combination_dataset = df[combination_mask & dataset_mask]
 ```
+
+## 4.1 Forecast set data dictionary
+
+The forecast set contains 5 keys, defined by the following data dictionary.
+```json
+{
+    "organization": "<<your organization>>",
+    "model": "<<the model you're testing; if ensemble of models, write 'ensemble'>>",
+    "model_organization": "<<the organization that created the model; if ensemble, this should contain the same value as `organization`.>>",
+    "question_set": "<<`question_set_name` from above>>",
+    "forecasts": [
+        {}
+    ]
+}
+```
+The keys `organization`, `model`, and `model_organization` will appear directly on the leaderboard as written here.
+
+The forecasts are contained in an array of JSON objects under the `forecasts` key. Each JSON object in the array represents a single forecast and is defined by the following data dictionary:
+```json
+{
+    "id": {
+        "description": "A unique identifier string given `source`, corresponding to the `id` from the question in the Question Set that's being forecast. Required.",
+        "type": "string | array<string>"
+    },
+    "source": {
+        "description": "Where the data comes from, corresponding to the `source` from the question in the Question Set that's being forecast. e.g. 'metaculus'. Required.",
+        "type": "string"
+    },
+    "forecast": {
+        "description": "The forecast. A float in [0,1]. e.g. 0.5. Required.",
+        "type": "number"
+    },
+    "resolution_date": {
+        "description": "The resolution date this forecast corresponds to. e.g. '2025-01-01'. `null` for market questions. Required.",
+        "type": "string | null"
+    },
+    "reasoning": {
+        "description": "The rationale underlying the forecast. e.g. ''. Optional.",
+        "type": "string | null"
+    },
+    "direction": {
+        "description": "If `id` is a string, the value here should be `null`. If `id` has an array value, then this is a forecast on a combination question and the value here should be an array of the same length as `id`. Each entry is an integer in {-1, 1}. If the value is 1, it means the forecast is in the normal direction of the question. If the value is -1, it means the forecast is for the negated question. e.g. if `id` is an array of length 2, where Q1 corresponds to the first entry of the array in `id` and Q2 corresponds to the second entry, to provide the forecast for P(¬Q1 AND Q2), the value for `direction` would be [-1, 1]. All possible values are: [1,1], [-1,1], [1,-1], [-1,-1], corresponding to the 4 Boolean combinations of the two questions in the `id` array. Default: null. Required.",
+        "type": "array<number> | null"
+    }
+}
+```
+Depending on the type of f
+
+## 4.2. Standard questions
+
+Standard questions are regular-format binary questions. 
+
+### 4.2.1 Standard _market_ questions
 
 For all questions in `df_standard_market`, you should provide the forecast for the final outcome of the question. Accordingly, standard market questions have an `"N/A"` value for the `"resolution_dates"` field.
 
@@ -85,18 +137,12 @@ For all questions in `df_standard_market`, you should provide the forecast for t
   "source": "metaculus",
   "forecast": 0.32,
   "resolution_date": null,
-  "reasoning": "<<insert model reasoning (optional)>>",
+  "reasoning": null,
   "direction": null
 }
 ```
 
-### 4.1.2 Standard _dataset_ questions
-
-To get the set of standard dataset questions, filter the dataframe by dataset sources:
-```python
-dataset_mask = df_standard["source"].isin(SOURCES["dataset"])
-df_standard_dataset = df_standard[dataset_mask]
-```
+### 4.2.2 Standard _dataset_ questions
 
 For all questions in `df_standard_dataset`, you should provide the forecast for the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. The number of resolution dates present (and hence the number of forecasts to provide) is determined by the frequency of release of the underlying series from which the question was generated.
 
@@ -128,9 +174,9 @@ For all questions in `df_standard_dataset`, you should provide the forecast for 
 }
 ```
 
-## 4.2. Combination questions
+## 4.3. Combination questions
 
-### 4.2.1 Combination questions from _Market_ sources
+### 4.3.1 Combination questions from _Market_ sources
 These questions have an array value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. The questions referenced by the values in the array in the `"id"` field are in the `"combination_of"` field.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
@@ -143,7 +189,7 @@ You are to provide a forecast for the Boolean combinations of the $2$ questions.
 
 where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second.
 
-### 4.2.2 Combination questions from _Data_ sources
+### 4.3.2 Combination questions from _Data_ sources
 These questions have an array value for the `"id"` field and an array of 8 values for the `"resolution_dates"` field. The resolution dates range from 7 days to 10 years into the future from the forecast due date.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
@@ -166,34 +212,5 @@ Forecast sets should be in JSON format and named like: `<<forecast_due_date>>.<<
 
 Each organization will provide one forecast set per forecasting model.
 
-The forecast set is an **ARRAY** of JSON objects. Each JSON object represents a single forecast, described in the [section above](#3-forecasts-to-provide). So, for a standard market question, you'll have one forecast object in the forecast set array, and for a data source combo question you'll provide 32 such objects.
+So, for a standard market question, you'll have one forecast object in the forecast set array, and for a data source combo question you'll provide 32 such objects.
 
-Each JSON object is described below:
-```json
-{
-    "id": {
-        "description": "A unique identifier string given `source`, corresponding to the question from the Question Set that's being forecast. Required.",
-        "type": "string | array<string>"
-    },
-    "source": {
-        "description": "Where the data comes from, corresponding to the question from the Question Set that's being forecast. e.g. 'metaculus'. Required.",
-        "type": "string"
-    },
-    "forecast": {
-        "description": "The forecast. A float in [0,1]. e.g. 0.5. Required.",
-        "type": "number"
-    },
-    "resolution_date": {
-        "description": "The resolution date this forecast corresponds to. e.g. '2025-01-01'. `null` for market questions. Required.",
-        "type": "string | null"
-    },
-    "reasoning": {
-        "description": "The rationale underlying the forecast. e.g. ''. Optional.",
-        "type": "string"
-    },
-    "direction": {
-        "description": "If `id` is a string, the value here should be `null`. If `id` has an array value, then this is a forecast on a combination question and the value here should be an array of the same length as `id`. Each entry is an integer in {-1, 1}. If the value is 1, it means the forecast is in the normal direction of the question. If the value is -1, it means the forecast is for the negated question. e.g. if `id` is an array of length 2, where Q1 corresponds to the first entry of the array in `id` and Q2 corresponds to the second entry, to provide the forecast for P(¬Q1 AND Q2), the value for `direction` would be [-1, 1]. All possible values are: [1,1], [-1,1], [1,-1], [-1,-1], corresponding to the 4 Boolean combinations of the two questions in the `id` array. Default: null. Required.",
-        "type": "array<number> | null"
-    }
-}
-```
