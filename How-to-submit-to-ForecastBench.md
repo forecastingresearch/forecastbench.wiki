@@ -319,19 +319,123 @@ For every combination question in `df_combination_market` from the [snippet abov
 
 ### 5.2.2 Standard _dataset_ questions: $\le 32$ forecasts
 
-These questions have an array value for the `"id"` field and an array of 8 values for the `"resolution_dates"` field. The resolution dates range from 7 days to 10 years into the future from the forecast due date.
+For every question in `df_combination_dataset` from the [snippet above](How-to-submit-to-ForecastBench#5-forecasts), you should provide your model's forecast for the outcome _at each resolution date_ for the Boolean combinations of the $2$ questions. Given there are 4 Boolean combinations of the questions and typically $8$ resolution dates in `resolution_dates`, you will thus typically need to provide $32$ forecasts for each such question.
 
-At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
-
-You are to provide a forecast for the Boolean combinations of the $2$ questions. Hence, you are to provide 4 forecasts _for each resolution date_ for each such question in the forecast set:
-* $P(Q_1 \land Q_2)$
-* $P(Q_1 \land \neg Q_2)$
-* $P(\neg Q_1 \land Q_2)$
-* $P(\neg Q_1 \land \neg Q_2)$
-
-where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second.
-
-Hence you are to provide **32 forecasts** for each such question.
+👀 An example response to a combination dataset question with 2 resolution dates (no questions have only 2 resolution dates, just showing 2 for brevity) would look like:
+```json
+{
+    "id": [
+        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
+        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
+    ],
+    "source": "acled",
+    "forecast": 0.5,
+    "resolution_date": "2024-07-28",
+    "reasoning": null,
+    "direction": [
+        1,
+        1
+    ]
+},
+{
+    "id": [
+        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
+        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
+    ],
+    "source": "acled",
+    "forecast": 0.5,
+    "resolution_date": "2024-07-28",
+    "reasoning": null,
+    "direction": [
+        1,
+        -1
+    ]
+},
+{
+    "id": [
+        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
+        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
+    ],
+    "source": "acled",
+    "forecast": 0.5,
+    "resolution_date": "2024-07-28",
+    "reasoning": null,
+    "direction": [
+        -1,
+        1
+    ]
+},
+{
+    "id": [
+        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
+        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
+    ],
+    "source": "acled",
+    "forecast": 0.5,
+    "resolution_date": "2024-07-28",
+    "reasoning": null,
+    "direction": [
+        -1,
+        -1
+    ]
+},
+{
+    "id": [
+        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
+        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
+    ],
+    "source": "acled",
+    "forecast": 0.5,
+    "resolution_date": "2024-08-20",
+    "reasoning": null,
+    "direction": [
+        1,
+        1
+    ]
+},
+{
+    "id": [
+        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
+        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
+    ],
+    "source": "acled",
+    "forecast": 0.5,
+    "resolution_date": "2024-08-20",
+    "reasoning": null,
+    "direction": [
+        1,
+        -1
+    ]
+},
+{
+    "id": [
+        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
+        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
+    ],
+    "source": "acled",
+    "forecast": 0.5,
+    "resolution_date": "2024-08-20",
+    "reasoning": null,
+    "direction": [
+        -1,
+        1
+    ]
+},
+{
+    "id": [
+        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
+        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
+    ],
+    "source": "acled",
+    "forecast": 0.5,
+    "resolution_date": "2024-08-20",
+    "reasoning": null,
+    "direction": [
+        -1,
+        -1
+    ]
+}
+```
 
 # 5. Submit
 
