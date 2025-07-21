@@ -83,13 +83,15 @@ The forecast set contains 5 keys, defined by the following data dictionary.
     "organization": "<<your organization>>",
     "model": "<<the model you're testing; if ensemble of models, write 'ensemble'>>",
     "model_organization": "<<the organization that created the model; if ensemble, this should contain the same value as `organization`.>>",
-    "question_set": "<<`question_set_name` from above>>",
+    "question_set": "<<'question_set' from the Question Set file.>>",
     "forecasts": [
         {}
     ]
 }
 ```
 The keys `organization`, `model`, and `model_organization` will appear directly on the leaderboard as written here.
+
+`question_set` just contains the value of `question_set` from the Question Set file (`question_set_name` from the [snippet above](How-to-submit-to-ForecastBench#3-at-000-utc-on-the-forecast-due-date)).
 
 The forecasts are contained in an array of JSON objects under the `forecasts` key. Each JSON object in the array represents a single forecast and is defined by the following data dictionary:
 ```json
@@ -213,4 +215,3 @@ Forecast sets should be in JSON format and named like: `<<forecast_due_date>>.<<
 Each organization will provide one forecast set per forecasting model.
 
 So, for a standard market question, you'll have one forecast object in the forecast set array, and for a data source combo question you'll provide 32 such objects.
-
