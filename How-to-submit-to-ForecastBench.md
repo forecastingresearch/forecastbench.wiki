@@ -167,18 +167,19 @@ For every question in `df_standard_market` from the snippet above, you should pr
 ### 5.1.2 Standard _dataset_ questions: $\le 8$ forecasts
 
 For every question in `df_standard_dataset` from the snippet above, you should provide the forecast for the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. The number of resolution dates present (and hence the number of forecasts to provide) is determined by the frequency of release of the underlying series from which the question was generated. If, for example, a series is released less frequently than weekly, the $7$-day forecast is omitted. There are typically $8$ resolution dates:
+
 $$
 \left\lbrace \texttt{forecast due date} + d\ \texttt{days} \mid d \in \left\lbrace 7,30,90,180,365,1095,1825,3650 \right\rbrace \right\rbrace
 $$
 
-👀 An example response to a standard dataset question with 3 resolution dates would look like:
+👀 An example response to a standard dataset question with 8 resolution dates would look like:
 ```json
 {
     "id": "WFC",
     "source": "yfinance",
     "forecast": 0.53,
     "resolution_date": "2025-03-09",
-    "reasoning": "<<insert model reasoning (optional)>>",
+    "reasoning": null,
     "direction": null
 },
 {
@@ -186,16 +187,56 @@ $$
     "source": "yfinance",
     "forecast": 0.55,
     "resolution_date": "2025-04-01",
-    "reasoning": "<<insert model reasoning (optional)>>",
+    "reasoning": null,
     "direction": null
 },
 {
-  "id": "WFC",
-  "source": "yfinance",
-  "forecast": 0.57,
-  "resolution_date": "2025-05-31",
-  "reasoning": "<<insert model reasoning (optional)>>",
-  "direction": null
+    "id": "WFC",
+    "source": "yfinance",
+    "forecast": 0.57,
+    "resolution_date": "2025-05-31",
+    "reasoning": null,
+    "direction": null
+},
+{
+    "id": "WFC",
+    "source": "yfinance",
+    "forecast": 0.59,
+    "resolution_date": "2025-08-29",
+    "reasoning": null,
+    "direction": null
+},
+{
+    "id": "WFC",
+    "source": "yfinance",
+    "forecast": 0.63,
+    "resolution_date": "2026-03-02",
+    "reasoning": null,
+    "direction": null
+},
+{
+    "id": "WFC",
+    "source": "yfinance",
+    "forecast": 0.67,
+    "resolution_date": "2028-03-01",
+    "reasoning": null,
+    "direction": null
+},
+{
+    "id": "WFC",
+    "source": "yfinance",
+    "forecast": 0.7,
+    "resolution_date": "2030-03-01",
+    "reasoning": null,
+    "direction": null
+},
+{
+    "id": "WFC",
+    "source": "yfinance",
+    "forecast": 0.72,
+    "resolution_date": "2035-02-28",
+    "reasoning": null,
+    "direction": null
 }
 ```
 
