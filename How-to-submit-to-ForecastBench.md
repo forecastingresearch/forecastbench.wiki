@@ -44,13 +44,25 @@ question_set_name = data["question_set"]
 df = pd.DataFrame(data["questions"])
 ```
 
-## 4 Forecast set
+# 4 Forecast set
 
-Your team's forecasts will be provided in a Forecast Set. It contains 5 keys and is defined by the following data dictionary:
+A forecast set is just the ensemble of all of your forecasts on the question set. To be considered for the leaderboard, your uploaded forecast set must have a timestamp on or before 23:59:59 UTC on the forecast due date.
+
+## 4.1 Forecast set name
+
+Your uploaded forecast set should be a JSON file named like `<<forecast_due_date>>.<<organization>>.<<N>>.json`, where:
+* `forecast_due_date` is the forecast due date associated with the question set (`forecast_due_date` from the [snippet above](How-to-submit-to-ForecastBench#3-at-000-utc-on-the-forecast-due-date))
+* `organization` is your organization's name
+* `N` is the number of this forecast set; only important if you submit more than one forecast set per forecast due date.
+
+
+## 4.2 Forecast set data dictionary
+
+Your forecast set should contain the 5 keys defined by the following data dictionary:
 ```json
 {
     "organization": "<<your organization>>",
-    "model": "<<the model you're testing; if ensemble of models, write 'ensemble'>>",
+    "model": "<<the model you're testing; if ensemble of models, write 'ensemble'; if submitting multiple forecasts with the same model, then differentiate them here (e.g. '(prompt 1)')>>",
     "model_organization": "<<the organization that created the model; if ensemble, this should contain the same value as `organization`.>>",
     "question_set": "<<'question_set' from the Question Set file.>>",
     "forecasts": [
@@ -92,7 +104,7 @@ The forecasts are contained in an array of JSON objects under the `forecasts` ke
 }
 ```
 
-# 4. Forecasts to provide
+# 5. Forecasts to provide
 
 There are two types of questions in the Question Set and two types of question sources:
 1. __question types__: standard and combination;
@@ -134,11 +146,11 @@ df_combination_dataset = df[combination_mask & dataset_mask]
 
 
 
-## 4.1. Standard questions
+## 5.1. Standard questions
 
 Standard questions are regular-format binary questions. 
 
-### 4.1.1 Standard _market_ questions
+### 5.1.1 Standard _market_ questions
 
 For all questions in `df_standard_market`, you should provide the forecast for the final outcome of the question. Accordingly, standard market questions have an `"N/A"` value for the `"resolution_dates"` field.
 
@@ -154,7 +166,7 @@ For all questions in `df_standard_market`, you should provide the forecast for t
 }
 ```
 
-### 4.1.2 Standard _dataset_ questions
+### 5.1.2 Standard _dataset_ questions
 
 For all questions in `df_standard_dataset`, you should provide the forecast for the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. The number of resolution dates present (and hence the number of forecasts to provide) is determined by the frequency of release of the underlying series from which the question was generated.
 
@@ -186,9 +198,9 @@ For all questions in `df_standard_dataset`, you should provide the forecast for 
 }
 ```
 
-## 4.2. Combination questions
+## 5.2. Combination questions
 
-### 4.2.1 Combination questions from _Market_ sources
+### 5.2.1 Combination questions from _Market_ sources
 These questions have an array value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. The questions referenced by the values in the array in the `"id"` field are in the `"combination_of"` field.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
@@ -201,7 +213,7 @@ You are to provide a forecast for the Boolean combinations of the $2$ questions.
 
 where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second.
 
-### 4.2.2 Combination questions from _Data_ sources
+### 5.2.2 Combination questions from _Data_ sources
 These questions have an array value for the `"id"` field and an array of 8 values for the `"resolution_dates"` field. The resolution dates range from 7 days to 10 years into the future from the forecast due date.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
@@ -218,11 +230,7 @@ Hence you are to provide **32 forecasts** for each such question.
 
 # 5. Submitted forecast set data dictionary
 
-To be considered for the leaderboard, the forecast set must have a timestamp on or before 23:59:59 UTC on the forecast due date. 
 
-Forecast sets should be in JSON format and named like: `<<forecast_due_date>>.<<organization>>.<<model>>.json`.
-
-Each organization will provide one forecast set per forecasting model.
 
 So, for a standard market question, you'll have one forecast object in the forecast set array, and for a data source combo question you'll provide 32 such objects.
 
