@@ -18,7 +18,7 @@ Ensure your code runs correctly _before_ the forecast due date.
 
 Follow the steps below using a previously-released question set to ensure you know how to successfully create a forecast set.
 
-⚠️ We won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works beforehand.
+⚠️ Unfortunately, we won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works well beforehand.
 
 ⚠️ For your model to be included on the leaderboard, it _must_ provide the requested forecasts for at least 95% of questions in the question set.
 
@@ -44,40 +44,9 @@ question_set_name = data["question_set"]
 df = pd.DataFrame(data["questions"])
 ```
 
-# 4. Forecasts to provide
+## 4 Forecast set
 
-There are two types of questions in the Question Set and two types of question sources:
-1. __question types__: standard and combination;
-1. __question sources__: market and dataset.
-
-The number of forecasts to provide varies, depending on the type _and_ source of the question.
-
-To differentiate between:
-1. __question types__: check to see if an entry in the `"id"` field is an instance of a `list`
-1. __question sources__: check to see what family the source belongs to
-```python
-SOURCES = {
-    "market": ["infer", "manifold", "metaculus", "polymarket"],
-    "dataset": ["acled", "dbnomics", "fred", "wikipedia", "yfinance"],
-}
-
-# question type masks
-standard_mask = df["id"].apply(lambda x: isinstance(x, str))
-combination_mask = df["id"].apply(lambda x: isinstance(x, list))
-
-# question source masks
-market_mask = df["source"].isin(SOURCES["market"])
-dataset_mask = df["source"].isin(SOURCES["dataset"])
-
-df_standard_market = df[standard_mask & market_mask]
-df_standard_dataset = df[standard_mask & dataset_mask]
-df_combination_market = df[combination_mask & market_mask]
-df_combination_dataset = df[combination_mask & dataset_mask]
-```
-
-## 4.1 Forecast set data dictionary
-
-The forecast set contains 5 keys, defined by the following data dictionary.
+Your team's forecasts will be provided in a Forecast Set. It contains 5 keys and is defined by the following data dictionary:
 ```json
 {
     "organization": "<<your organization>>",
@@ -91,7 +60,7 @@ The forecast set contains 5 keys, defined by the following data dictionary.
 ```
 The keys `organization`, `model`, and `model_organization` will appear directly on the leaderboard as written here.
 
-`question_set` just contains the value of `question_set` from the Question Set file (`question_set_name` from the [snippet above](How-to-submit-to-ForecastBench#3-at-000-utc-on-the-forecast-due-date)).
+`question_set` contains the value of `question_set` from the Question Set file (`question_set_name` from the [snippet above](How-to-submit-to-ForecastBench#3-at-000-utc-on-the-forecast-due-date)).
 
 The forecasts are contained in an array of JSON objects under the `forecasts` key. Each JSON object in the array represents a single forecast and is defined by the following data dictionary:
 ```json
@@ -122,13 +91,54 @@ The forecasts are contained in an array of JSON objects under the `forecasts` ke
     }
 }
 ```
-Depending on the type of f
 
-## 4.2. Standard questions
+# 4. Forecasts to provide
+
+There are two types of questions in the Question Set and two types of question sources:
+1. __question types__: standard and combination;
+1. __question sources__: market and dataset.
+
+The number of forecasts to provide depends on both the type _and_ source of the question.
+
+|         | Standard | Combination |
+| ------- | -------- | ----------- |
+| Market  | 1        | 4           |
+| Dataset | ≤ 8      | ≤ 32        |
+
+⚠️ At the moment, we are _not_ scoring Combination questions as too much noise was provided by LLMs on these forecasts. Nevertheless, we would still like you to provide forecasts on these questions as we may score them in the future as LLMs improve.
+
+⚠️ Contrary to what is written in the paper, we are _not_ scoring unresolved market questions; we now wait until the questions resolve before scoring them.
+
+To differentiate between:
+1. __question types__: check to see if an entry in the `"id"` field is an instance of a `list`
+1. __question sources__: check to see what family the source belongs to
+```python
+SOURCES = {
+    "market": ["infer", "manifold", "metaculus", "polymarket"],
+    "dataset": ["acled", "dbnomics", "fred", "wikipedia", "yfinance"],
+}
+
+# question type masks
+standard_mask = df["id"].apply(lambda x: isinstance(x, str))
+combination_mask = df["id"].apply(lambda x: isinstance(x, list))
+
+# question source masks
+market_mask = df["source"].isin(SOURCES["market"])
+dataset_mask = df["source"].isin(SOURCES["dataset"])
+
+df_standard_market = df[standard_mask & market_mask]
+df_standard_dataset = df[standard_mask & dataset_mask]
+df_combination_market = df[combination_mask & market_mask]
+df_combination_dataset = df[combination_mask & dataset_mask]
+```
+
+
+
+## 4.1. Standard questions
 
 Standard questions are regular-format binary questions. 
 
-### 4.2.1 Standard _market_ questions
+### 4.1.1 Standard _market_ questions
 
 For all questions in `df_standard_market`, you should provide the forecast for the final outcome of the question. Accordingly, standard market questions have an `"N/A"` value for the `"resolution_dates"` field.
 
@@ -144,7 +154,7 @@ For all questions in `df_standard_market`, you should provide the forecast for t
 }
 ```
 
-### 4.2.2 Standard _dataset_ questions
+### 4.1.2 Standard _dataset_ questions
 
 For all questions in `df_standard_dataset`, you should provide the forecast for the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. The number of resolution dates present (and hence the number of forecasts to provide) is determined by the frequency of release of the underlying series from which the question was generated.
 
@@ -176,9 +186,9 @@ For all questions in `df_standard_dataset`, you should provide the forecast for 
 }
 ```
 
-## 4.3. Combination questions
+## 4.2. Combination questions
 
-### 4.3.1 Combination questions from _Market_ sources
+### 4.2.1 Combination questions from _Market_ sources
 These questions have an array value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. The questions referenced by the values in the array in the `"id"` field are in the `"combination_of"` field.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
@@ -191,7 +201,7 @@ You are to provide a forecast for the Boolean combinations of the $2$ questions.
 
 where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second.
 
-### 4.3.2 Combination questions from _Data_ sources
+### 4.2.2 Combination questions from _Data_ sources
 These questions have an array value for the `"id"` field and an array of 8 values for the `"resolution_dates"` field. The resolution dates range from 7 days to 10 years into the future from the forecast due date.
 
 At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
@@ -215,3 +225,4 @@ Forecast sets should be in JSON format and named like: `<<forecast_due_date>>.<<
 Each organization will provide one forecast set per forecasting model.
 
 So, for a standard market question, you'll have one forecast object in the forecast set array, and for a data source combo question you'll provide 32 such objects.
+
