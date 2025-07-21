@@ -18,7 +18,7 @@ Ensure your code runs correctly _before_ the forecast due date.
 
 Follow the steps below using a previously-released question set to ensure you know how to successfully create a forecast set.
 
-⚠️ Unfortunately, we won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works well beforehand.
+⚠️ We won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works beforehand.
 
 ⚠️ For your model to be included on the leaderboard, it _must_ provide the requested forecasts for at least 95% of questions in the question set.
 
