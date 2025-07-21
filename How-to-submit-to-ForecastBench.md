@@ -242,18 +242,80 @@ $$
 
 ## 5.2. Combination questions
 
-### 5.2.1 Combination _market_ questions: 4 forecasts
-These questions have an array value for the `"id"` field and an `"N/A"` value for the `"resolution_dates"` field. The questions referenced by the values in the array in the `"id"` field are in the `"combination_of"` field.
-
-At the moment, we only ask for forecasts on combinations of $2$ questions, hence the arrays in the `"id"` and `"combination_of"` fields are of length $2$.
-
-You are to provide a forecast for the Boolean combinations of the $2$ questions. Hence, you are to provide **4 forecasts** for each such question in the forecast set:
+Combination questions are named as such because we combine $2$ standard questions into a single question. Here you are to provide a forecast for the Boolean combinations of the $2$ questions:
 * $P(Q_1 \land Q_2)$
 * $P(Q_1 \land \neg Q_2)$
 * $P(\neg Q_1 \land Q_2)$
 * $P(\neg Q_1 \land \neg Q_2)$
 
 where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second.
+
+Combination questions are composed of standard questions that are either in `df_standard_market` or `df_standard_dataset` (i.e., you will already have generated forecasts for these questions). Whats more, combination questions only combine questions _within_ a source (e.g., two Manifold questions, two ACLED questions, etc.).
+
+### 5.2.1 Combination _market_ questions: $4$ forecasts
+
+For every combination question in `df_combination_market` from the snippet above, you should provide your model's forecast of the final outcome of the question for the Boolean combinations of the $2$ questions. Hence, you are to provide $4$ forecasts.
+
+👀 An example forecast for a combination market question would look like:
+```json
+{
+    "id": [
+        "orkfisZxTY9ratCDidWK",
+        "szUrSgdNQDBxn14E5D7E"
+    ],
+    "source": "manifold",
+    "forecast": 0.05,
+    "resolution_date": "2030-01-02T07:59:00+00:00",
+    "reasoning": null,
+    "direction": [
+        1,
+        1
+    ]
+},
+{
+    "id": [
+        "orkfisZxTY9ratCDidWK",
+        "szUrSgdNQDBxn14E5D7E"
+    ],
+    "source": "manifold",
+    "forecast": 0.62,
+    "resolution_date": "2030-01-02T07:59:00+00:00",
+    "reasoning": null,
+    "direction": [
+        1,
+        -1
+    ]
+},
+{
+    "id": [
+        "orkfisZxTY9ratCDidWK",
+        "szUrSgdNQDBxn14E5D7E"
+    ],
+    "source": "manifold",
+    "forecast": 0.09,
+    "resolution_date": "2030-01-02T07:59:00+00:00",
+    "reasoning": null,
+    "direction": [
+        -1,
+        1
+    ]
+},
+{
+    "id": [
+        "orkfisZxTY9ratCDidWK",
+        "szUrSgdNQDBxn14E5D7E"
+    ],
+    "source": "manifold",
+    "forecast": 0.4734,
+    "resolution_date": "2030-01-02T07:59:00+00:00",
+    "reasoning": null,
+    "direction": [
+        -1,
+        -1
+    ]
+}
+
+```
 
 ### 5.2.2 Standard _dataset_ questions: up to 32 forecasts
 
