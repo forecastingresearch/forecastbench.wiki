@@ -48,7 +48,7 @@ You have 24 hours to generate and upload your forecasts for this question set.
 
 # 4 Forecast set
 
-A forecast set is the ensemble of all of your forecasts on a question set.
+A forecast set is the ensemble of all of your forecasts on a question set, and what we use to score your forecasting performance. 
 
 ## 4.1 Forecast set name
 
