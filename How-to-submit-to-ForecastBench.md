@@ -176,7 +176,7 @@ $$
 
 Note, however, that the number of resolution dates present (and hence the number of forecasts to provide) is determined by the frequency of the series from which the question was generated. If, for example, a series is updated less frequently than weekly, the $7$-day forecast is omitted. 
 
-👀 An example response to a standard dataset question with 8 resolution dates would look like:
+👀 An example response to a standard dataset question with 8 resolution dates from the [question set due on 2025-03-02](https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/refs/heads/main/datasets/question_sets/2025-03-02-llm.json) would look like:
 ```json
 {
     "id": "WFC",
