@@ -148,7 +148,7 @@ df_combination_dataset = df[combination_mask & dataset_mask]
 
 ## 5.1. Standard questions
 
-Standard questions are regular-format binary questions. They require a forecast value in $[0,1]$.
+Standard questions are binary questions that ask how likely it is that a given event will (or will not) occur by a specified date.
 
 ### 5.1.1 Standard _market_ questions: $1$ forecast
 
