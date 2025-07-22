@@ -168,7 +168,7 @@ For every question in `df_standard_market` from the [snippet above](How-to-submi
 
 ### 5.1.2 Standard _dataset_ questions: $\le 8$ forecasts
 
-For every question in `df_standard_dataset` from the [snippet above](How-to-submit-to-ForecastBench#5-forecasts), you should provide the forecast for the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. The number of resolution dates present (and hence the number of forecasts to provide) is determined by the frequency of release of the underlying series from which the question was generated. If, for example, a series is released less frequently than weekly, the $7$-day forecast is omitted. There are typically $8$ resolution dates:
+For every question in `df_standard_dataset` from the [snippet above](How-to-submit-to-ForecastBench#5-forecasts), you should provide your model's forecast of the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. The number of resolution dates present (and hence the number of forecasts to provide) is determined by the frequency of release of the underlying series from which the question was generated. If, for example, a series is released less frequently than weekly, the $7$-day forecast is omitted. There are typically $8$ resolution dates:
 
 $$
 \left\lbrace \texttt{forecast due date} + d\ \texttt{days} \mid d \in \left\lbrace 7,30,90,180,365,1095,1825,3650 \right\rbrace \right\rbrace
