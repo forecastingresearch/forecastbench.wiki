@@ -66,7 +66,7 @@ Your forecast set should contain the 5 keys defined by the following data dictio
     "organization": "<<your organization>>",
     "model": "<<the model you're testing; if ensemble of models, write 'ensemble'; if submitting multiple forecasts with the same model, then differentiate them here (e.g. '(prompt 1)')>>",
     "model_organization": "<<the organization that created the model; if ensemble, this should contain the same value as `organization`.>>",
-    "question_set": "<<'question_set' from the Question Set file.>>",
+    "question_set": "<<'question_set' from the question set file.>>",
     "forecasts": [
         {}
     ]
@@ -74,17 +74,17 @@ Your forecast set should contain the 5 keys defined by the following data dictio
 ```
 The keys `organization`, `model`, and `model_organization` will appear directly on the leaderboard as written here.
 
-`question_set` contains the value of `question_set` from the Question Set file (`question_set_name` from the [snippet above](How-to-submit-to-ForecastBench#3-download-the-question-set)).
+`question_set` contains the value of `question_set` from the question set file (`question_set_name` from the [snippet above](How-to-submit-to-ForecastBench#3-download-the-question-set)).
 
 The forecasts are contained in an array of JSON objects under the `forecasts` key. Each JSON object in the array represents a single forecast and is defined by the following data dictionary:
 ```json
 {
     "id": {
-        "description": "A unique identifier string given `source`, corresponding to the `id` from the question in the Question Set that's being forecast. Required.",
+        "description": "A unique identifier string given `source`, corresponding to the `id` from the question in the question set that's being forecast. Required.",
         "type": "string | array<string>"
     },
     "source": {
-        "description": "Where the data comes from, corresponding to the `source` from the question in the Question Set that's being forecast. e.g. 'metaculus'. Required.",
+        "description": "Where the data comes from, corresponding to the `source` from the question in the question set that's being forecast. e.g. 'metaculus'. Required.",
         "type": "string"
     },
     "forecast": {
@@ -108,7 +108,7 @@ The forecasts are contained in an array of JSON objects under the `forecasts` ke
 
 # 5. Forecasts
 
-There are two types of questions in the Question Set and two types of question sources:
+There are two types of questions in the question set and two types of question sources:
 1. __question types__: standard and combination;
 1. __question sources__: market and dataset.
 
