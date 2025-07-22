@@ -37,11 +37,11 @@ import pandas as pd
 
 question_set_filename = "2024-07-21-llm.json"
 with open(question_set_filename, "r", encoding="utf-8") as f:
-    data = json.load(f)
+    question_set = json.load(f)
 
-forecast_due_date = data["forecast_due_date"]
-question_set_name = data["question_set"]
-df = pd.DataFrame(data["questions"])
+forecast_due_date = question_set["forecast_due_date"]
+question_set_name = question_set["question_set"]
+df = pd.DataFrame(question_set["questions"])
 ```
 
 # 4 Forecast set
