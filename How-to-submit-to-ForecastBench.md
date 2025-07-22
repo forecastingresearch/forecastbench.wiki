@@ -24,11 +24,11 @@ Follow the steps below using a previously-released question set to ensure you kn
 
 ⚠️ Any missing forecasts will be imputed a forecast value of $0.5$.
 
-# 3. At 0:00 UTC on the _forecast due date_
+# 3. Download the question set
 
-Navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets to download the latest Question Set.
+At **0:00 UTC on the _forecast due date_**, navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets to download the latest question set.
 
-The Question Set is described by the data dictionary on the [Question Curation page](4.-Question-Curation#question-set-data-dictionary).
+The question set is described by the data dictionary on the [Question Curation page](4.-Question-Curation#question-set-data-dictionary).
 
 Download the question set and read in the questions:
 ```python
@@ -44,9 +44,11 @@ question_set_name = question_set["question_set"]
 df = pd.DataFrame(question_set["questions"])
 ```
 
+You have 24 hours to generate and upload your forecasts for this question set.
+
 # 4 Forecast set
 
-In what follows, a "forecast set" is just the ensemble of all of your forecasts on the question set.
+A forecast set is the ensemble of all of your forecasts on a question set.
 
 ## 4.1 Forecast set name
 
