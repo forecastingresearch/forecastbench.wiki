@@ -1,6 +1,6 @@
 # Intro
 
-👋 We're happy you're thinking about submitting forecasts to ForecastBench! This page describes the steps to follow to successfully submit forecasts to the benchmark!
+👋 We’re delighted you’re considering contributing your forecasts to ForecastBench! This page details the steps required to ensure they’re successfully included in the benchmark.
 
 # 1. Contact Us
 
