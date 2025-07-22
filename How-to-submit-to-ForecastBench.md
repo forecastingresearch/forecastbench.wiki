@@ -4,7 +4,7 @@
 
 # 1. Contact Us
 
-To participate on ForecastBench, a team must contact [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org) with the list of email addresses that should be allowed to upload their team's forecasts.
+To participate, a team must contact [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org) with the list of email addresses that should be allowed to upload their team's forecasts.
 
 In response, they'll be provided
 1. a folder on a GCP Cloud Storage bucket to which they should upload their forecast set, and
