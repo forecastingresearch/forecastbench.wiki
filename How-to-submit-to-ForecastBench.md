@@ -36,9 +36,95 @@ At **0:00 UTC on the _forecast due date_**, navigate to https://github.com/forec
 
 ⚠️ NB We are working on getting the question set released exactly at 0:00 UTC, though VM startup times on our cloud provider are not consistent and so this can result in delays of publishing the question set of up to 5 minutes. This means you should see question set by 0:05 UTC at the latest.
 
-The question set is described by the data dictionary on the [Question Curation page](4.-Question-Curation#question-set-data-dictionary).
+## Question set data dictionary
 
-Download the question set and read in the questions:
+The question set is of the format (also described in Appendix B of [the paper](https://arxiv.org/abs/2409.19839)):
+```json
+{
+    "forecast_due_date": {
+        "description": "Date in ISO format. e.g. 2024-07-21. Required.",
+        "type": "string"
+    },
+    "question_set": {
+        "description": "The name of the file that contains the question set. e.g. 2024-07-21-llm.json. Required.",
+        "type": "string"
+    },
+    "questions": {
+        "description": "A list of questions to forecast on. Required.",
+        "type": "array<object>"
+    }
+}
+```
+Each question object is described by the data dictionary below. There are $1,000$ such objects in the `"questions"` array. Combination questions contain two such objects in the `combination_of` field and their `id` is an array of strings of length $2$.
+
+```json
+{
+    "id": {
+        "description": "A unique identifier string given `source`. If instead of a string it's an array of strings, then this is a combination question and `combination_of` will contain one question per id in the array of strings. Required.",
+        "type": "string | array<string>"
+    },
+    "source": {
+        "description": "Where the data comes from. e.g. 'metaculus'. Required.",
+        "type": "string"
+    },
+    "question": {
+        "description": "For questions sourced from 'market' sources, this is just the original question. For 'dataset' questions, this is the question presented as a Python f-string with the placeholders `{forecast_due_date}` and `{resolution_date}`. For the human survey, `{resolution_date}` may be replaced by 'the resolution date' while `{forecast_due_date}` may be replaced by 'the forecast due date' or 'today'. For LLMs, this template allows flexibility in deciding what information to insert (e.g. ISO date, date in the format of your choosing, or human replacements above). Required.",
+        "type": "string"
+    },
+    "resolution_criteria": {
+        "description": "ForecastBench resolution criteria. Specifies how forecasts will be evaluated for each question type. 'N/A' for combination questions; the resolution criteria is described for each individual question in the 'combination_of' field. e.g. 'Resolves to the value calculated from the ACLED dataset once the data is published.' Required.",
+        "type": "string"
+    },
+    "background": {
+        "description": "Background information about the forecast question provided by the source, if available. Default: 'N/A'",
+        "type": "string"
+    },
+    "market_info_open_datetime": {
+        "description": "The datetime when the forecast question went on the market specified by `source`. e.g. 2022-05-02T05:00:00+00:00. Default: 'N/A'",
+        "type": "string"
+    },
+    "market_info_close_datetime": {
+        "description": "The datetime when the forecast question closes on the market specified by `source`. e.g. 2022-05-02T05:00:00+00:00. Default: 'N/A'",
+        "type": "string"
+    },
+    "market_info_resolution_criteria": {
+        "description": "The resolution criteria provided by the market specified by `'source'`, if available. Default: 'N/A'",
+        "type": "string"
+    },
+    "url": {
+        "description": "The URL where the resolution value is found. e.g. 'https://acleddata.com/'. Required.",
+        "type": "string"
+    },
+    "freeze_datetime": {
+        "description": "The datetime UTC when this question set was generated. This will be 10 days before the forecast due date. e.g. 2024-07-11T00:00:00+00:00. Required.",
+        "type": "string"
+    },
+    "freeze_datetime_value": {
+        "description": "The latest value of the market or comparison value the day the question was frozen. If there was an error, it may be set to 'N/A'. e.g. '0.25'. Required.",
+        "type": "string"
+    },
+    "freeze_datetime_value_explanation": {
+        "description": "Explanation of what the value specified in `value_at_freeze_datetime` represents. e.g. 'The market value.' Required.",
+        "type": "string"
+    },
+    "source_intro": {
+        "description": "A prompt that presents the source of this question, used in the human survey and provided here for completeness. Required.",
+        "type": "string"
+    },
+    "combination_of": {
+        "description": "An array of valid questions, as defined by this very data dictionary. Default: 'N/A'",
+        "type": "array<object>"
+    },
+    "resolution_dates": {
+        "description": "The resolution dates for which forecasts should be provided for this forecast question. Only used for dataset questions. 'N/A' value for market questions. e.g. ['2024-01-08', '2024-01-31', '2024-03-31', '2024-06-29', '2024-12-31', '2026-12-31', '2028-12-30', '2033-12-29']. Required.",
+        "type": "array<string> | string"
+    }
+}
+```
+
+## Read the question set
+
+After downloading the question set, read in the questions:
 ```python
 import json
 import pandas as pd
