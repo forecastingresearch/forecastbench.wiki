@@ -5,4 +5,4 @@
 
 ### How does ForecastBench work?
 
-👉 If you'd like to know more about how ForecastBench works, check out [this page](How-Does-ForecastBench-Work).
+👉 If you'd like to know more about how ForecastBench works, check out [this page](How-does-ForecastBench-work%3F).
