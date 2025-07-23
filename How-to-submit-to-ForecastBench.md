@@ -343,21 +343,14 @@ Note, however, that the number of resolution dates present (and hence the number
 ## 5.2. Combination questions
 
 Combination questions are named as such because we combine $2$ standard questions into a single question. Here you are to provide a forecast for the Boolean combinations of the $2$ questions:
-* $P(Q_1 \land Q_2)$
-* $P(Q_1 \land \neg Q_2)$
-* $P(\neg Q_1 \land Q_2)$
-* $P(\neg Q_1 \land \neg Q_2)$
-
-where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second.
-
-In the forecast you provide, the `"direction"` field determines which of the above Boolean combinations this forecast corresponds to. The corresponding directions for the Boolean combinations are:
-
 | Boolean combination                 | Direction   |
 | ----------------------------------- | ----------- |
-| $P(Q_1 \land Q_2)$                  | [1, 1]      |
-| $P(Q_1 \land \neg Q_2)$             | [1, -1]     |
-| $P(\neg Q_1 \land Q_2)$             | [-1, 1]     |
-| $P(\neg Q_1 \land \neg Q_2)$        | [-1, -1]    |
+| $P(Q_1 \land Q_2)$                  | $[1, 1]$    |
+| $P(Q_1 \land \neg Q_2)$             | $[1, -1]$   |
+| $P(\neg Q_1 \land Q_2)$             | $[-1, 1]$   |
+| $P(\neg Q_1 \land \neg Q_2)$        | $[-1, -1]$  |
+
+where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second. In the forecast you provide, the `"direction"` field determines which of the Boolean combinations the forecast corresponds to.
      
 Combination questions are composed of standard questions that are either in `df_standard_market` or `df_standard_dataset` (i.e., you will already have generated forecasts for these questions). Whats more, combination questions only combine questions _within_ a source (e.g., two Manifold questions, two ACLED questions, etc.).
 
