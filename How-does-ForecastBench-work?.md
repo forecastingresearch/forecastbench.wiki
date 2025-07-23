@@ -97,7 +97,38 @@ The code that produces these files is located in `src/questions/<<source>>` (see
 }
 ```
 
-[2. Update Metadata](./2.-Update-Metadata)
+## Update Metadata
+
+After we've [updated the questions](1.-Update-Questions-and-Resolutions) in the question bank, we run some checks before we include them in the set of questions to sample from to create the bi-weekly question set.
+
+The output of this step is a file called `question_metadata.jsonl`. See the [data dictionary](#processed-questions-file-fields) below for details.
+
+This file is not released publicly as as it's meaningless without the corresponding `<<source>>_questions.jsonl` files which are not released publicly.
+
+The code that produces these files is located in `src/metadata`. The code in `src/metadata/tag_questions` uses an LLM to categorize the question into one of the categories in the variable `QUESTION_CATEGORIES` in `src/helpers/constants.py`. The code in `src/metadata/validate_questions` uses an LLM to invalidate inappropriate questions (poorly phrased or dealing with topics we don't want to cover).
+
+### Processed Questions File Fields
+```json
+{
+    "source": {
+        "description": "Source of data, e.g. manifold. Required.",
+        "type": "string"
+    },
+    "id": {
+        "description": "A unique identifier string for the source. Required.",
+        "type": "string"
+    },
+    "category": {
+        "description": "Question category assigned by LLM. Required.",
+        "type": "string"
+    },
+    "valid_question": {
+        "description": "Whether or not a question is valid as determined by an LLM. Required.",
+        "type": "boolean"
+    }
+}
+```
+
 
 [3. Resolve & Update Leaderboard](3.-Resolve-and-Update-Leaderboard)
 
