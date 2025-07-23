@@ -36,11 +36,11 @@ This step will create two JSON output files.
 
 On day $D-10$, the human survey is created from `ISO_DATE-human.json` and humans begin forecasting. On day $D$, the questions in `ISO_DATE-llm.json` is distributed to LLMs at 0:00 UTC via our [GitHub dataset repository](https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets). 
 
-The soft links in `latest-llm.json` and `latest-human.json` will point to the most recently-created question sets. NB we only upload the human dataset when we run a human survey round, and only after all forecasts have been submitted.
+The soft link `latest-llm.json` points to the most recently-created question set. NB we only upload the human dataset when we run a human survey round, and only after all forecasts have been submitted.
 
 Human and LLM forecasts are due by 23:59:59 UTC on day $D$.
 
 ### Selection
-We select 1,000 questions for LLMs and 200 for humans. The questions for humans are a subset of the LLM questions.
+We select 1,000 questions for LLMs and 200 for humans. The questions for humans are a subset of the LLM standard questions (we don't select combination questions for humans).
 
 We allocate questions as evenly as possible across the sources we have. From each source, we allocate evenly across categories available within that source. We select the same number of regular questions as we do combo questions, given the source's overall allocation.
