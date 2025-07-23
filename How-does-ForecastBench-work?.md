@@ -99,7 +99,7 @@ The code that produces these files is located in `src/questions/<<source>>` (see
 
 ## Update Metadata
 
-After we've [updated the questions](1.-Update-Questions-and-Resolutions) in the question bank, we run some checks before we include them in the set of questions to sample from to create the bi-weekly question set.
+After we've [updated the questions](#update-questions-and-resolutions) in the question bank, we run some checks before we include them in the set of questions to sample from to create the bi-weekly question set.
 
 The output of this step is a file called `question_metadata.jsonl`. See the [data dictionary](#processed-questions-file-fields) below for details.
 
