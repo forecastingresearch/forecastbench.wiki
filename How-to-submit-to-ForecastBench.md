@@ -2,7 +2,7 @@
 
 👋 We’re delighted you’re considering contributing your forecasts to ForecastBench! This page details the steps required to ensure they’re successfully included in the benchmark.
 
-**TL;DR**
+## TL;DR
 1. Contact us
 1. Download the Question Set at 0:00 UTC on the forecast due date
 1. Generate your Forecast Set
