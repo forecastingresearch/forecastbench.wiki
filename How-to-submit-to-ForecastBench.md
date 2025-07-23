@@ -22,7 +22,7 @@ In response, they'll be provided
 
 Ensure your code runs correctly _before_ the forecast due date. 
 
-Follow the steps below using a previously-released question set to ensure you know how to successfully create a forecast set.
+Follow the steps below using a [previously-released question set](https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets) to ensure you know how to successfully create a forecast set.
 
 ⚠️ Unfortunately, we won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works well beforehand.
 
@@ -32,7 +32,9 @@ Follow the steps below using a previously-released question set to ensure you kn
 
 # 3. Download the question set
 
-At **0:00 UTC on the _forecast due date_**, navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets to download the latest question set.
+At **0:00 UTC on the _forecast due date_**, navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets to download the latest question set. The question set will be named like `<<forecast_due_date>>-llm.json`.
+
+⚠️ NB We are working on getting the question set released exactly at 0:00 UTC, though VM startup times on our cloud provider are not consistent and so this can result in delays of publishing the question set of up to 5 minutes. This means you should see question set by 0:05 UTC at the latest.
 
 The question set is described by the data dictionary on the [Question Curation page](4.-Question-Curation#question-set-data-dictionary).
 
@@ -114,8 +116,8 @@ The forecasts are contained in an array of JSON objects under the `forecasts` ke
 
 # 5. Forecasts
 
-There are two question types in the question set and two general sources from which the questions come:
-1.__types__: standard and combination;
+There are two question _types_ in the question set and two general _sources_ from which the questions come:
+1. __types__: standard and combination;
 1. __sources__: market and dataset.
 
 The number of forecasts to provide depends on both the type _and_ source of the question.
@@ -127,7 +129,7 @@ The number of forecasts to provide depends on both the type _and_ source of the 
 
 ⚠️ At the moment, we are _not_ scoring Combination questions as too much noise was provided by LLMs on these forecasts. Nevertheless, we would still like you to provide forecasts on these questions as we may score them in the future as LLMs improve.
 
-⚠️ Contrary to what is written in the paper, we are _not_ scoring unresolved market questions; we now wait until the questions resolve before scoring them.
+⚠️ Contrary to what is written in the paper, we are _not_ scoring unresolved market questions; we now wait until the questions resolve before scoring them. This is because scoring the unresolved questions dampened the signal we got from the scores on resolved questions.
 
 To differentiate between:
 1. __types__: check to see if an entry in the `"id"` field is an instance of a `str` or a `list`
