@@ -130,7 +130,14 @@ The code that produces these files is located in `src/metadata`. The code in `sr
 ```
 
 
-[3. Resolve & Update Leaderboard](3.-Resolve-and-Update-Leaderboard)
+## Resolve & Update Leaderboard
+
+After we've [updated the questions and resolution values](#update-questions-and-resolutions) in the question bank, we resolve all forecast sets and update the leaderboard.
+
+The outputs of this step are html and csv files of the leaderboard, displayed on the website and saved in the [forecastbench-datasets git repository](https://github.com/forecastingresearch/forecastbench-datasets/tree/main/leaderboards).
+
+The code that produces these files is located in `src/resolve_forecasts` and `src/leaderboard`. 
+
 
 ## Starting on 2024-07-21, every 2 weeks (Sunday) - 10 days at 0:00 UTC
 
