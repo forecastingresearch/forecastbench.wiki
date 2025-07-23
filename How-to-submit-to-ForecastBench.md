@@ -539,7 +539,7 @@ For every question in `df_combination_dataset` from the [snippet above](How-to-s
 }
 ```
 
-# 5. Submit
+# 6. Submit
 
 Upload your forecast set to your GCP bucket.
 
