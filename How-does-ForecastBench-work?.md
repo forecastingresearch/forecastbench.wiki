@@ -20,7 +20,7 @@ At midnight UTC we pull new questions from our data sources and store them in th
 
 <img width="513" alt="Screenshot 2024-11-07 at 10 35 38" src="https://github.com/user-attachments/assets/92f96f07-ecb6-49ef-a65a-ac605be9743e">
 
-### Question curation
+### Sampling questions
 
 <img width="633" alt="Screenshot 2024-11-07 at 10 37 39" src="https://github.com/user-attachments/assets/8e224bbd-7dee-455c-9029-09782b7e9fee">
 
