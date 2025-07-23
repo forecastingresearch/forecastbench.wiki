@@ -541,6 +541,6 @@ For every question in `df_combination_dataset` from the [snippet above](How-to-s
 
 # 6. Submit
 
-Upload your forecast set to your GCP bucket.
+Upload your forecast set to your GCP bucket folder.
 
 To be considered for the leaderboard, your uploaded forecast set must have a timestamp on or before 23:59:59 UTC on the forecast due date.
