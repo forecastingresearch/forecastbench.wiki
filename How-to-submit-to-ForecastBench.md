@@ -217,6 +217,8 @@ The number of forecasts to provide depends on both the type _and_ source of a qu
 
 ⚠️ Contrary to what is written in the paper, we are _not_ scoring unresolved market questions; we now wait until the questions resolve before scoring them. This is because scoring the unresolved questions dampened the signal we got from the scores on resolved questions.
 
+## Differentiate between question types and sources
+
 To differentiate between:
 1. __types__: check to see if an entry in the `"id"` field is an instance of a `str` or a `list`
 1. __sources__: check to see whether the `"source"` is a market source or a dataset source.
@@ -246,7 +248,7 @@ Standard questions are binary questions that ask how likely it is that a given e
 
 ### 5.1.1 Standard _market_ questions: $1$ forecast
 
-For every question in `df_standard_market` from the [snippet above](How-to-submit-to-ForecastBench#5-forecasts), you should provide your model's forecast of the final outcome of the question.
+For every question in `df_standard_market` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources), you should provide your model's forecast of the final outcome of the question.
 
 👀 An example forecast for a standard market question would look like:
 ```json
@@ -262,7 +264,7 @@ For every question in `df_standard_market` from the [snippet above](How-to-submi
 
 ### 5.1.2 Standard _dataset_ questions: $\le 8$ forecasts
 
-For every question in `df_standard_dataset` from the [snippet above](How-to-submit-to-ForecastBench#5-forecasts), you should provide your model's forecast of the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. There are typically $8$ resolution dates:
+For every question in `df_standard_dataset` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources), you should provide your model's forecast of the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. There are typically $8$ resolution dates:
 
 $$
 \left\lbrace \texttt{forecast due date} + d\ \texttt{days} \mid d \in \left\lbrace 7,30,90,180,365,1095,1825,3650 \right\rbrace \right\rbrace
@@ -352,7 +354,7 @@ Combination questions are composed of standard questions that are either in `df_
 
 ### 5.2.1 Combination _market_ questions: $4$ forecasts
 
-For every combination question in `df_combination_market` from the [snippet above](How-to-submit-to-ForecastBench#5-forecasts), you should provide your model's forecast of the final outcome of the question for the Boolean combinations of the $2$ questions. Hence, you are to provide $4$ forecasts.
+For every combination question in `df_combination_market` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources), you should provide your model's forecast of the final outcome of the question for the Boolean combinations of the $2$ questions. Hence, you are to provide $4$ forecasts.
 
 👀 An example forecast for a combination market question would look like:
 ```json
@@ -417,7 +419,7 @@ For every combination question in `df_combination_market` from the [snippet abov
 
 ### 5.2.2 Standard _dataset_ questions: $\le 32$ forecasts
 
-For every question in `df_combination_dataset` from the [snippet above](How-to-submit-to-ForecastBench#5-forecasts), you should provide your model's forecast for the outcome _at each resolution date_ for the Boolean combinations of the $2$ questions. Given there are 4 Boolean combinations of the questions and typically $8$ resolution dates in `resolution_dates`, you will thus typically need to provide $32$ forecasts for each such question.
+For every question in `df_combination_dataset` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources), you should provide your model's forecast for the outcome _at each resolution date_ for the Boolean combinations of the $2$ questions. Given there are 4 Boolean combinations of the questions and typically $8$ resolution dates in `resolution_dates`, you will thus typically need to provide $32$ forecasts for each such question.
 
 👀 An example response to a combination dataset question with 2 resolution dates (no questions have only 2 resolution dates, just showing 2 for brevity) would look like:
 ```json
