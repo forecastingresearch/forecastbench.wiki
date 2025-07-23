@@ -40,7 +40,6 @@ The soft link `latest-llm.json` points to the most recently-created question set
 
 Human and LLM forecasts are due by 23:59:59 UTC on day $D$.
 
-### Selection
-We select 1,000 questions for LLMs and 200 for humans. The questions for humans are a subset of the LLM standard questions (we don't select combination questions for humans).
+We sample 1,000 questions for LLMs and 200 for humans. The questions for humans are a subset of the LLM standard questions (we don't select combination questions for humans).
 
 We allocate questions as evenly as possible across the sources we have. From each source, we allocate evenly across categories available within that source. We select the same number of regular questions as we do combo questions, given the source's overall allocation.
