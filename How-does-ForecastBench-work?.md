@@ -21,9 +21,9 @@ We also store data that is pertinent to the resolution of the questions containe
 
 All files are stored as JSON Lines files (saved with the `.jsonl` extension).
 
-These files are not released publicly as this would be a violation of some of the data sources' licenses.
+⚠️ These files are not released publicly as this would be a violation of some of the data sources' licenses.
 
-The code that produces these files is located in `src/questions/<<source>>`. These directories have both a `fetch` directory and an `update_questions` directory.
+The code that produces these files is located in `src/questions/<<source>>` (see the `questions` folder [here](https://github.com/forecastingresearch/forecastbench/tree/main/src/questions)). These directories have both a `fetch` directory and an `update_questions` directory.
 
 ### Question file data dictionary
 ```json
