@@ -114,9 +114,9 @@ The forecasts are contained in an array of JSON objects under the `forecasts` ke
 
 # 5. Forecasts
 
-There are two types of questions in the question set and two types of question sources:
-1. __question types__: standard and combination;
-1. __question sources__: market and dataset.
+There are two question types in the question set and two general sources from which the questions come:
+1.__types__: standard and combination;
+1. __sources__: market and dataset.
 
 The number of forecasts to provide depends on both the type _and_ source of the question.
 
@@ -130,8 +130,8 @@ The number of forecasts to provide depends on both the type _and_ source of the 
 ⚠️ Contrary to what is written in the paper, we are _not_ scoring unresolved market questions; we now wait until the questions resolve before scoring them.
 
 To differentiate between:
-1. __question types__: check to see if an entry in the `"id"` field is an instance of a `str` or a `list`
-1. __question sources__: check to see whether the source is a market source or a dataset source.
+1. __types__: check to see if an entry in the `"id"` field is an instance of a `str` or a `list`
+1. __sources__: check to see whether the `"source"` is a market source or a dataset source.
 ```python
 SOURCES = {
     "market": ["infer", "manifold", "metaculus", "polymarket"],
