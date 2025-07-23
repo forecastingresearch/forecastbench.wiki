@@ -246,7 +246,7 @@ df_combination_dataset = df[combination_mask & dataset_mask]
 
 Standard questions are binary questions that ask how likely it is that a given event will (or will not) occur by a specified date.
 
-### 5.1.1 Standard _market_ questions: $1$ forecast
+### 5.1.1 Standard _market_ questions: 1 forecast
 
 For every question in `df_standard_market` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources-helpful-snippet), you should provide your model's forecast of the final outcome of the question.
 
@@ -262,7 +262,7 @@ For every question in `df_standard_market` from the [snippet above](How-to-submi
 }
 ```
 
-### 5.1.2 Standard _dataset_ questions: $\le 8$ forecasts
+### 5.1.2 Standard _dataset_ questions: ≤ 8 forecasts
 
 For every question in `df_standard_dataset` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources-helpful-snippet), you should provide your model's forecast of the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. There are typically $8$ resolution dates:
 
@@ -352,7 +352,7 @@ where $Q_1$ corresponds to the first entry of the array in the `"id"` field and 
 
 Combination questions are composed of standard questions that are either in `df_standard_market` or `df_standard_dataset` (i.e., you will already have generated forecasts for these questions). Whats more, combination questions only combine questions _within_ a source (e.g., two Manifold questions, two ACLED questions, etc.).
 
-### 5.2.1 Combination _market_ questions: $4$ forecasts
+### 5.2.1 Combination _market_ questions: 4 forecasts
 
 For every question in `df_combination_market` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources-helpful-snippet), you should provide your model's forecast of the final outcome of the question for the Boolean combinations of the $2$ questions. Hence, you are to provide $4$ forecasts.
 
@@ -417,7 +417,7 @@ For every question in `df_combination_market` from the [snippet above](How-to-su
 
 ```
 
-### 5.2.2 Standard _dataset_ questions: $\le 32$ forecasts
+### 5.2.2 Standard _dataset_ questions: ≤ 32 forecasts
 
 For every question in `df_combination_dataset` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources-helpful-snippet), you should provide your model's forecast of the final outcome of the question _at each resolution date_ for the Boolean combinations of the $2$ questions. Given there are 4 Boolean combinations of the questions and typically $8$ resolution dates in `resolution_dates`, you will thus typically need to provide $32$ forecasts for each such question.
 
