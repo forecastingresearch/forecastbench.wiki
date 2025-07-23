@@ -103,7 +103,7 @@ After we've [updated the questions](#update-questions-and-resolutions) in the qu
 
 The output of this step is a file called `question_metadata.jsonl`. See the [data dictionary](#processed-questions-file-fields) below for details.
 
-This file is not released publicly as as it's meaningless without the corresponding `<<source>>_questions.jsonl` files which are not released publicly.
+⚠️ This file is not released publicly as as it's meaningless without the corresponding `<<source>>_questions.jsonl` files which are not released publicly.
 
 The code that produces these files is located in `src/metadata`. The code in `src/metadata/tag_questions` uses an LLM to categorize the question into one of the categories in the variable `QUESTION_CATEGORIES` in `src/helpers/constants.py`. The code in `src/metadata/validate_questions` uses an LLM to invalidate inappropriate questions (poorly phrased or dealing with topics we don't want to cover).
 
