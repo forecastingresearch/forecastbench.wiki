@@ -206,7 +206,7 @@ There are two question _types_ in the question set and two general _sources_ fro
 1. __types__: standard and combination;
 1. __sources__: market and dataset.
 
-The number of forecasts to provide depends on both the type _and_ source of the question.
+The number of forecasts to provide depends on both the type _and_ source of a question.
 
 |         | Standard | Combination |
 | ------- | -------- | ----------- |
