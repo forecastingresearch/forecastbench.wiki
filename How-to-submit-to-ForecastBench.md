@@ -147,7 +147,7 @@ A forecast set is the ensemble of all of your forecasts on a question set, and w
 ## 4.1 Forecast set name
 
 Your uploaded forecast set should be a JSON file named like `<<forecast_due_date>>.<<organization>>.<<N>>.json`, where:
-* `forecast_due_date` is the forecast due date associated with the question set (`forecast_due_date` from the [snippet above](How-to-submit-to-ForecastBench#3-download-the-question-set))
+* `forecast_due_date` is the forecast due date associated with the question set (`forecast_due_date` from the [snippet above](How-to-submit-to-ForecastBench#read-the-question-set))
 * `organization` is your organization's name
 * `N` is the number of this forecast set; only important if you submit more than one forecast set per forecast due date.
 
@@ -168,7 +168,7 @@ Your forecast set should contain the 5 keys defined by the following data dictio
 ```
 The keys `organization`, `model`, and `model_organization` will appear directly on the leaderboard as written here.
 
-`question_set` contains the value of `question_set` from the question set file (`question_set_name` from the [snippet above](How-to-submit-to-ForecastBench#3-download-the-question-set)).
+`question_set` contains the value of `question_set` from the question set file (`question_set_name` from the [snippet above](How-to-submit-to-ForecastBench#read-the-question-set)).
 
 The forecasts are contained in an array of JSON objects under the `forecasts` key. Each JSON object in the array represents a single forecast and is defined by the following data dictionary:
 ```json
