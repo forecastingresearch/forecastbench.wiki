@@ -203,15 +203,15 @@ The forecasts are contained in an array of JSON objects under the `forecasts` ke
 # 5. Forecasts
 
 There are two question _types_ in the question set and two general _sources_ from which the questions come:
-1. __types__: standard and combination;
+1. __types__: [standard](How-to-submit-to-ForecastBench/_edit#51-standard-questions) and [combination](How-to-submit-to-ForecastBench#52-combination-questions);
 1. __sources__: market and dataset.
 
 The number of forecasts to provide depends on both the type _and_ source of a question.
 
 |         | Standard | Combination |
 | ------- | -------- | ----------- |
-| Market  | $1$      | $4$         |
-| Dataset | $\le 8$  | $\le 32$    |
+| Market  | [1](./How-to-submit-to-ForecastBench#511-standard-market-questions-1-forecast)      | [4](How-to-submit-to-ForecastBench#521-combination-market-questions-4-forecasts)         |
+| Dataset | $\le$ [8](How-to-submit-to-ForecastBench#512-standard-dataset-questions--8-forecasts)  | $\le$ [32](How-to-submit-to-ForecastBench#522-combination-dataset-questions--32-forecasts)    |
 
 ⚠️ At the moment, we are _not_ scoring Combination questions as too much noise was provided by LLMs on these forecasts. Nevertheless, we would still like you to provide forecasts on these questions as we may score them in the future as LLMs improve.
 
@@ -419,7 +419,7 @@ For every question in `df_combination_market` from the [snippet above](How-to-su
 
 ```
 
-### 5.2.2 Standard _dataset_ questions: ≤ 32 forecasts
+### 5.2.2 Combination _dataset_ questions: ≤ 32 forecasts
 
 For every question in `df_combination_dataset` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources-helpful-snippet), you should provide your model's forecast of the final outcome of the question _at each resolution date_ for the Boolean combinations of the $2$ questions. Given there are 4 Boolean combinations of the questions and typically $8$ resolution dates in `resolution_dates`, you will thus typically need to provide $32$ forecasts for each such question.
 
