@@ -216,15 +216,11 @@ The number of forecasts to provide depends on both the _type_ and _source_ of a 
 | Dataset | $\le$ [8](How-to-submit-to-ForecastBench#512-standard-dataset-questions--8-forecasts)  | $\le$ [32](How-to-submit-to-ForecastBench#522-combination-dataset-questions--32-forecasts)    |
 
 The links above take you directly to the sections explaining why that number of forecasts are required. In short:
-* Standard market question: 1 forecast of the final outcome
-* Standard dataset question: 1 forecast at each of 8 resolution dates
-* Combination market question: 1 forecast of the final outcome for each of the 4 Boolean combinations of the two questions that comprise the combination question
-* Combination dataset question: 1 forecast for each of the 4 Boolean combinations of the two questions that comprise the combination question at each of 8 resolution dates.
-
-|         | Standard | Combination |
-| ------- | -------- | ----------- |
-| Market  |    1     |  4 Boolean combinations |
-| Dataset |  1 * 8 horizons | 4 * 8 horizons   |
+* Standard market question: 1 forecast of the final outcome ($1$ forecast)
+* Standard dataset question: 1 forecast at each of 8 resolution dates ($\le8$ forecasts)
+* Combination market question: 1 forecast of the final outcome for each of the 4 Boolean combinations of the two questions that comprise the combination question ($4$ forecasts)
+* Combination dataset question: 1 forecast for each of the 4 Boolean combinations of the two questions that comprise the combination question at each of 8 resolution dates. ($\le32$ forecasts)
+* NB: $\le$ for dataset questions because if a series updates less frequently than weekly we'll have 7 resolution dates for that series.
 
 ⚠️ At the moment, we are _not_ scoring Combination questions as too much noise was provided by LLMs on these forecasts. Nevertheless, we would still like you to provide forecasts on these questions as we may score them in the future as LLMs improve.
 
