@@ -203,7 +203,7 @@ The forecasts are contained in an array of JSON objects under the `forecasts` ke
 # 5. Forecasts
 
 There are two question _types_ in the question set and two general _sources_ from which the questions come:
-1. __types__: [standard](How-to-submit-to-ForecastBench/_edit#51-standard-questions) and [combination](How-to-submit-to-ForecastBench#52-combination-questions);
+1. __types__: [standard](How-to-submit-to-ForecastBench#51-standard-questions) and [combination](How-to-submit-to-ForecastBench#52-combination-questions);
 1. __sources__: market and dataset.
 
 The number of forecasts to provide depends on both the _type_ and _source_ of a question and is summarized in the table below (links take you directly to the sections explaining why that number of forecasts are required).
