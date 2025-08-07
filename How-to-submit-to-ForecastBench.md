@@ -55,7 +55,9 @@ The question set is of the format (also described in Appendix B of [the paper](h
     }
 }
 ```
-Each question object is described by the data dictionary below. There are $1,000$ such objects in the `"questions"` array. Combination questions contain two such objects in the `combination_of` field and their `id` is an array of strings of length $2$.
+There are two types of questions: [standard](How-to-submit-to-ForecastBench#51-standard-questions) questions and [combination](How-to-submit-to-ForecastBench#52-combination-questions) questions. Each standard and combination questions are described by the data dictionary below. Standard questions have a string value for their `id` field whereas combination questions contain an array of strings of length $2$ in the `id` field and contain two standard question objects in their `combination_of` field. 
+
+There are $1,000$ questions in the `"questions"` array.
 
 ```json
 {
