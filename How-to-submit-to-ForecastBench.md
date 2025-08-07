@@ -3,10 +3,10 @@
 👋 We’re delighted you’re considering contributing your forecasts to ForecastBench! This page details the steps required to ensure they’re successfully included in the benchmark.
 
 ## TL;DR
-1. Contact us
-1. Download the Question Set at 0:00 UTC on the forecast due date
-1. Generate your Forecast Set
-1. Upload your Forecast Set by 23:59:59 UTC on the forecast due date
+1. [Contact us](How-to-submit-to-ForecastBench#1-contact-us)
+1. [Download the Question Set](How-to-submit-to-ForecastBench#3-download-the-question-set) at 0:00 UTC on the forecast due date
+1. Generate your [Forecast Set](How-to-submit-to-ForecastBench#4-forecast-set)
+1. [Upload your Forecast Set](How-to-submit-to-ForecastBench#6-submit) by 23:59:59 UTC on the forecast due date
 
 # 1. Contact Us
 
