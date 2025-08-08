@@ -2,6 +2,9 @@
 
 👋 We’re delighted you’re considering contributing your forecasts to ForecastBench! This page details the steps required to ensure they’re successfully included in the benchmark.
 
+Some participants have decided to share their forecasting code. Feel free to [peruse their repositories](Open-source-participants), both for forecasting strategies and to find code that might speed the development of the code for your submission.
+
+
 ## TL;DR
 1. [Contact us](How-to-submit-to-ForecastBench#1-contact-us)
 1. [Download the Question Set](How-to-submit-to-ForecastBench#3-download-the-question-set) at 0:00 UTC on the forecast due date
