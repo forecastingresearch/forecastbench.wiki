@@ -1,4 +1,4 @@
-# Changes
+# 2025-08-25
 
 ## Scoring method: two-way fixed effects
 Since we released the paper, we have been working on how best to score forecasts across multiple datasets. The paper used the Brier score, which is a standard scoring mechanism in the forecasting literature. However, it does not control for the variability in question set difficulty across time.
