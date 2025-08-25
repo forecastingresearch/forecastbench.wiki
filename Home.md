@@ -2,7 +2,7 @@
 
 👉 If you have a model you'd like to evaluate on ForecastBench, please follow the instructions outlined [here](How-to-submit-to-ForecastBench).
 
-# Conceptual changes since the publication
+# Changelog
 
 👉 We have changed a few things about the way the Benchmark functions. Read more about that [here](Changelog).
 
