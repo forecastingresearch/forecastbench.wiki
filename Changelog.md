@@ -5,9 +5,13 @@ Since we released the paper, we have been working on how best to score forecasts
 
 We looked at several scoring methods, including the Peer Score, the Brier Skill Score, and Elo. In the end, however, we settled on the two-way fixed effects model to separate forecaster ability from question difficulty, and thus generate a difficulty-adjusted Brier score. We're currently writing a blog post about the experiments we ran and why we decided on the fixed effects model.
 
+Technical documentation forthcoming.
+
 ## 100-day delay before a forecaster is included on the leaderboard
 
 Our initial hope was to release forecaster performance 7 days after the forecast due date. After running a series of stability tests, we found that rankings stabilized after the 90-day forecasting horizon had passed. Accordingly, we are increasing the delay to 100 days after the forecast due date (90 days plus an extra 10 days to allow for all of the 90 day dataset questions to resolve). We'll include the analysis in a forthcoming blog post. 
+
+Technical documentation forthcoming.
 
 ## Only score resolved market questions
 
@@ -25,4 +29,4 @@ In the paper we offered to impute values to missing forecasts. Though we still i
 
 ## Impute 0.5 to missing forecasts
 
-We were imputing the market value on the due date to missing forecasts, but this was overly generous and made forecasters seem better than they actually were.
+We were imputing the market value on the due date to missing forecasts of market questions, but this was overly generous and made forecasters seem better than they actually were.
