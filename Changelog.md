@@ -30,3 +30,13 @@ In the paper we offered to impute values to missing forecasts. Though we still i
 ## Impute 0.5 to missing forecasts
 
 We were imputing the market value on the due date to missing forecasts of market questions, but this was overly generous and made forecasters seem better than they actually were.
+
+## Baseline forecasters
+
+We have created several comparison models that forecast on every round. They are the:
+* Naive Forecaster: forecasts using Prophet to forecast dataset questions and the market value on the forecast due date to forecast market questions.
+* Imputed Forecaster: forecasts $0.5$ on dataset questions and the market value on the forecast due date to forecast market questions.
+* Always 1: Always forecasts $1$.
+* Always 0.5: Always forecasts $0.5$.
+* Always 0: Always forecasts $0$.
+* Random Uniform: forecasts are drawn uniformly from the interval $[0,1]$.
