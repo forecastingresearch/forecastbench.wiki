@@ -17,7 +17,7 @@ We found that, for market questions, many unresolved markets did not move much. 
 
 LLMs were particularly bad at forecasting the interactions between questions and simply treating them as independent resulted in better forecasts than the LLMs produced when considering any potential correlation between the two combined questions. Hence we're currently dropping these from consideration in the rankings because it dampened the signal we were getting from the forecasts on standard questions.
 
-This might change in the future so we still require forecasters to provide forecasts on these questions.
+We plan to incorporate forecasts on combination questions in the next version of ForecastBench, once LLMs achieve parity with superforecasters on standard questions. We thus still require teams to provide forecasts on these questions.
 
 ## Forecasters must provide forecasts on ≥95% of all questions
 
