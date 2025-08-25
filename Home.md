@@ -4,7 +4,7 @@
 
 # Conceptual changes since the publication
 
-👉 We have changed a few things about the way the Benchmark functions. Read more about that [here](Conceptual-changes-since-paper).
+👉 We have changed a few things about the way the Benchmark functions. Read more about that [here](Changelog).
 
 # How does ForecastBench work?
 
