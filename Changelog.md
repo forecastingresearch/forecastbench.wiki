@@ -40,3 +40,7 @@ We have created several comparison models that forecast on every round. They are
 * Always 0.5: Always forecasts $0.5$.
 * Always 0: Always forecasts $0$.
 * Random Uniform: forecasts are drawn uniformly from the interval $[0,1]$.
+
+# 2025-02-28
+
+The [arXiv v5](https://arxiv.org/abs/2409.19839v5) version of the paper describes the Benchmark until 2025-02-28.
