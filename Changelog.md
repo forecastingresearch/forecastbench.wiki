@@ -17,11 +17,11 @@ Technical documentation forthcoming.
 
 We found that, for market questions, many unresolved markets did not move much. This dampened the signal we were getting from looking at resolved markets, so we have decided to no longer score unresolved market questions; we now wait until resolution to update a forecaster's performance on market questions.
 
-## Keep combo questions for v2.0 of the benchmark
+## Keep combo questions for a later version of the benchmark
 
 LLMs were particularly bad at forecasting the interactions between questions and simply treating them as independent resulted in better forecasts than the LLMs produced when considering any potential correlation between the two combined questions. Hence we're currently dropping these from consideration in the rankings because it dampened the signal we were getting from the forecasts on standard questions.
 
-We plan to incorporate forecasts on combination questions in the next version of ForecastBench, once LLMs achieve parity with superforecasters on standard questions. We thus still require teams to provide forecasts on these questions.
+We plan to incorporate forecasts on combination questions in the a later version of ForecastBench, once LLMs achieve parity with superforecasters on standard questions. We thus still require teams to provide forecasts on these questions.
 
 ## Forecasters must provide forecasts on ≥95% of all questions
 
