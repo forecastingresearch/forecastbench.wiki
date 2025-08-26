@@ -17,7 +17,7 @@ Technical documentation forthcoming.
 
 We found that, for market questions, many unresolved markets did not move much. This dampened the signal we were getting from looking at resolved markets, so we have decided to no longer score unresolved market questions; we now wait until resolution to update a forecaster's performance on market questions.
 
-## No longer score combination questions
+## Keep combo questions for v2.0 of the benchmark
 
 LLMs were particularly bad at forecasting the interactions between questions and simply treating them as independent resulted in better forecasts than the LLMs produced when considering any potential correlation between the two combined questions. Hence we're currently dropping these from consideration in the rankings because it dampened the signal we were getting from the forecasts on standard questions.
 
