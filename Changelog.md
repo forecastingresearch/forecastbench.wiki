@@ -19,9 +19,7 @@ We found that, for market questions, many unresolved markets did not move much. 
 
 ## Keep combo questions for a later version of the benchmark
 
-LLMs were particularly bad at forecasting the interactions between questions and simply treating them as independent resulted in better forecasts than the LLMs produced when considering any potential correlation between the two combined questions. Hence we're currently dropping these from consideration in the rankings because it dampened the signal we were getting from the forecasts on standard questions.
-
-We plan to incorporate forecasts on combination questions in the a later version of ForecastBench, once LLMs achieve parity with superforecasters on standard questions. We thus still require teams to provide forecasts on these questions.
+Combination questions are currently excluded from the leaderboard rankings, consistent with the approach followed in the [original paper](https://arxiv.org/abs/2409.19839). Our initial analysis found that LLMs performed very poorly on these questions, leading us to exclude them from the main leaderboard. While these questions do not contribute to rankings at present, we require all participating teams to submit forecasts for combination questions as we plan to incorporate them in future iterations of ForecastBench.
 
 ## Forecasters must provide forecasts on ≥95% of all questions
 
