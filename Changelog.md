@@ -32,7 +32,7 @@ We were imputing the market value on the due date to missing forecasts of market
 ## Baseline forecasters
 
 We have created several comparison models that forecast on every round. They are the:
-* Naive Forecaster: forecasts using Prophet to forecast dataset questions and the market value on the forecast due date to forecast market questions.
+* Naive Forecaster: forecasts using Prophet to forecast dataset questions and the market value the day before the forecast due date to forecast market questions.
 * Imputed Forecaster: forecasts $0.5$ on dataset questions and the market value on the forecast due date to forecast market questions.
 * Always 1: Always forecasts $1$.
 * Always 0.5: Always forecasts $0.5$.
