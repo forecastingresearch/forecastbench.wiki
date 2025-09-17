@@ -21,9 +21,9 @@ We found that, for market questions, many unresolved markets did not move much. 
 
 Combination questions are currently excluded from the leaderboard rankings, consistent with the approach followed in the [original paper](https://arxiv.org/abs/2409.19839). Our initial analysis found that LLMs performed very poorly on these questions, leading us to exclude them from the main leaderboard. While these questions do not contribute to rankings at present, we require all participating teams to submit forecasts for combination questions as we plan to incorporate them in future iterations of ForecastBench.
 
-## Forecasters must provide forecasts on ≥95% of all questions
+## Forecasters must provide forecasts on ≥95% of all questions in a forecasting round
 
-In the paper we offered to impute values to missing forecasts. Though we still impute values, we prefer to add a requirement on the number of forecasts a team should produce as this is, in the end, a leaderboard for determining forecaster ability.
+In the paper we offered to impute values to missing forecasts. Though we still impute values, we prefer to add a requirement on the number of forecasts a team should produce within a forecasting round as this is, in the end, a leaderboard for determining forecaster ability.
 
 ## Impute 0.5 to missing forecasts
 
