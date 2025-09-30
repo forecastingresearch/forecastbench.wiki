@@ -3,13 +3,11 @@
 ## Scoring method: two-way fixed effects
 Since we released the paper, we have been working on how best to score forecasts across multiple datasets. The paper used the Brier score, which is a standard scoring mechanism in the forecasting literature. However, it does not control for the variability in question set difficulty across time.
 
-We looked at several scoring methods, including the Peer Score, the Brier Skill Score, and Elo. In the end, however, we settled on the two-way fixed effects model to separate forecaster ability from question difficulty, and thus generate a difficulty-adjusted Brier score. We're currently writing a blog post about the experiments we ran and why we decided on the fixed effects model.
+We looked at several scoring methods, including the Peer Score, the Brier Skill Score, and Elo. In the end, however, we settled on the two-way fixed effects model to separate forecaster ability from question difficulty, and thus generate a difficulty-adjusted Brier score. Read more about the difficulty-adjusted Brier score in the [technical report](https://www.forecastbench.org/assets/pdfs/forecastbench_technical_report.pdf).
 
-Technical documentation forthcoming.
+## 50-day delay before a forecaster is included on the leaderboard
 
-## 100-day delay before a forecaster is included on the leaderboard
-
-Our initial hope was to release forecaster performance 7 days after the forecast due date. After running a series of stability tests, we found that rankings stabilized after the 90-day forecasting horizon had passed. Accordingly, we are increasing the delay to 100 days after the forecast due date (90 days plus an extra 10 days to allow for all of the 90 day dataset questions to resolve). We'll include the analysis in a forthcoming blog post. 
+Our initial hope was to release forecaster performance 7 days after the forecast due date. After running a series of stability tests, we found that rankings stabilized after the 90-day forecasting horizon had passed. Accordingly, we are increasing the delay to 50 days after the forecast due date. The stability analysis is available in the [technical report](https://www.forecastbench.org/assets/pdfs/forecastbench_technical_report.pdf).
 
 Technical documentation forthcoming.
 
