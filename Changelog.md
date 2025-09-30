@@ -7,7 +7,7 @@ We looked at several scoring methods, including the Peer Score, the Brier Skill 
 
 ## 50-day delay before a forecaster is included on the leaderboard
 
-Our initial hope was to release forecaster performance 7 days after the forecast due date. After running a series of stability tests, we found that rankings stabilized after the 90-day forecasting horizon had passed. Accordingly, we are increasing the delay to 50 days after the forecast due date. The stability analysis is available in the [technical report](https://www.forecastbench.org/assets/pdfs/forecastbench_technical_report.pdf).
+Our initial hope was to release forecaster performance 7 days after the forecast due date. After running a series of stability tests, we found that rankings stabilized after the 50-day forecasting horizon had passed. Accordingly, we are increasing the delay to 50 days after the forecast due date. The stability analysis is available in the [technical report](https://www.forecastbench.org/assets/pdfs/forecastbench_technical_report.pdf).
 
 Technical documentation forthcoming.
 
