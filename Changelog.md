@@ -1,7 +1,7 @@
 # 2025-10-06
 
-## Scoring method: two-way fixed effects
-Since we released the paper, we have been working on how best to score forecasts across multiple datasets. The paper used the Brier score, which is a standard scoring mechanism in the forecasting literature. However, it does not control for the variability in question set difficulty across time.
+## Scoring method: difficulty-adjusted Brier score
+Since we released the paper, we have been working on how best to score forecasts across multiple datasets. The paper used the Brier score, which is a standard scoring mechanism in the forecasting literature. However, it does not control for variability in question set difficulty across time.
 
 We looked at several scoring methods, including the Peer Score, the Brier Skill Score, and Elo. In the end, however, we settled on the two-way fixed effects model to separate forecaster ability from question difficulty, and thus generate a difficulty-adjusted Brier score. Read more about the difficulty-adjusted Brier score in the [technical report](https://www.forecastbench.org/assets/pdfs/forecastbench_technical_report.pdf).
 
