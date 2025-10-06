@@ -58,7 +58,7 @@ The question set is of the format (also described in Appendix B of [the paper](h
     }
 }
 ```
-There are two types of questions: [standard](How-to-submit-to-ForecastBench#51-standard-questions) questions and [combination](How-to-submit-to-ForecastBench#52-combination-questions) questions. Each standard and combination questions are described by the data dictionary below. Standard questions have a string value for their `id` field whereas combination questions contain an array of strings of length $2$ in the `id` field and contain two standard question objects in their `combination_of` field. 
+There are two types of questions: [standard](How-to-submit-to-ForecastBench#51-standard-questions) questions and [combination](How-to-submit-to-ForecastBench#52-combination-questions) questions. Each standard and combination questions is described by the data dictionary below. Standard questions have a string value for their `id` field whereas combination questions contain an array of strings of length $2$ in the `id` field and contain two standard question objects in their `combination_of` field. 
 
 There are $1,000$ questions in the `"questions"` array.
 
@@ -364,7 +364,7 @@ Combination questions are named as such because we combine $2$ standard question
 
 where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second. In the forecast you provide, the `"direction"` field determines which of the Boolean combinations the forecast corresponds to.
      
-Combination questions are composed of standard questions that are either in `df_standard_market` or `df_standard_dataset` (i.e., you will already have generated forecasts for these questions). Whats more, combination questions only combine questions _within_ a source (e.g., two Manifold questions, two ACLED questions, etc.).
+Combination questions are composed of standard questions that are either in `df_standard_market` or `df_standard_dataset` (i.e., you will already have generated forecasts for these questions). What's more, combination questions only combine questions _within_ a source (e.g., two Manifold questions, two ACLED questions, etc.).
 
 ### 5.2.1 Combination _market_ questions: 4 forecasts
 
