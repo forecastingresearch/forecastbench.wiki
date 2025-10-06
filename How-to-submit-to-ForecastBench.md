@@ -29,7 +29,7 @@ Follow the steps below using a [previously-released question set](https://github
 
 ⚠️ Unfortunately, we won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works well beforehand.
 
-⚠️ For your model to be included on the leaderboard, it _must_ provide the requested forecasts for at least 95% of questions in the question set.
+⚠️ For your model to be included on the leaderboard, it _must_ provide the requested forecasts for at least 95% of questions in the question set. It must also provide forecasts on at least 95% of standard (non-combo) dataset questions and at least 95% of standard (non-combo) market questions.
 
 ⚠️ Any missing forecasts will be imputed a forecast value of $0.5$.
 
