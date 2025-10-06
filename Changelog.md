@@ -23,6 +23,8 @@ Combination questions are currently excluded from the leaderboard rankings, cons
 
 In the paper we offered to impute values to missing forecasts. Though we still impute values, we prefer to add a requirement on the number of forecasts a team should produce within a forecasting round as this is, in the end, a leaderboard for determining forecaster ability.
 
+Forecasters must also provide forecasts on ≥95% of standard (non-combo) dataset questions and ≥95% of standard (non-combo) dataset questions.
+
 ## Impute 0.5 to missing forecasts
 
 We were imputing the market value on the due date to missing forecasts of market questions, but this was overly generous and made forecasters seem better than they actually were.
