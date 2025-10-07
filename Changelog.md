@@ -1,4 +1,4 @@
-# 2025-10-06
+# 2025-10-07
 
 ## Scoring method: difficulty-adjusted Brier score
 Since we released the paper, we have been working on how best to score forecasts across multiple datasets. The paper used the Brier score, which is a standard scoring mechanism in the forecasting literature. However, it does not control for variability in question set difficulty across time.
@@ -19,11 +19,13 @@ We found that, for market questions, many unresolved markets did not move much. 
 
 Combination questions are currently excluded from the leaderboard rankings, consistent with the approach followed in the [original paper](https://arxiv.org/abs/2409.19839). Our initial analysis found that LLMs performed very poorly on these questions, leading us to exclude them from the main leaderboard. While these questions do not contribute to rankings at present, we require all participating teams to submit forecasts for combination questions as we plan to incorporate them in future iterations of ForecastBench.
 
-## Forecasters must provide forecasts on ≥95% of all questions in a forecasting round
+## Forecasters must provide forecasts on ≥95% of all (standard and combination) questions in a forecasting round
 
 In the paper we offered to impute values to missing forecasts. Though we still impute values, we prefer to add a requirement on the number of forecasts a team should produce within a forecasting round as this is, in the end, a leaderboard for determining forecaster ability.
 
-Forecasters must also provide forecasts on ≥95% of standard (non-combo) dataset questions and ≥95% of standard (non-combo) market questions.
+## Forecasters must provide forecasts on ≥95% of standard dataset and ≥95% of standard market questions
+
+A further participation requirement is that forecasters must provide forecasts on ≥95% of standard (non-combination) dataset questions and ≥95% of standard (non-combination) market questions. Again, in its current iteration, we want to judge
 
 ## Impute 0.5 to missing forecasts
 
