@@ -43,7 +43,7 @@ At **0:00 UTC on the _forecast due date_**, navigate to https://github.com/forec
 
 ## Question set data dictionary
 
-The question set is of the format (also described in Appendix B of [the paper](https://arxiv.org/abs/2409.19839)):
+The question set is of the format:
 ```json
 {
     "forecast_due_date": {
