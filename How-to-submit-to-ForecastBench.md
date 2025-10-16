@@ -29,7 +29,7 @@ Follow the steps below using a [previously-released question set](https://github
 
 ℹ️ Question sets generated before `2025-10-26` contained combination questions, as described in the paper. To test your setup, after reading in the questions, remove the combination questions before proceeding (do this by removing questions that have an array value for the "id" field).
 
-⚠️ Unfortunately, we won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works well beforehand.
+ℹ️ Unfortunately, we won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works well beforehand.
 
 ⚠️ For your model to be included on the leaderboard, it _must_ provide the requested forecasts for at least 95% of market questions and at least 95% of dataset questions.
 
