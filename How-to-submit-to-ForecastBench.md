@@ -25,7 +25,9 @@ In response, they'll be provided
 
 Ensure your code runs correctly _before_ the forecast due date. 
 
-Follow the steps below using a [previously-released question set](https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets) to ensure you know how to successfully create a forecast set.
+Follow the steps below using a [previously-released question set](https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets) to ensure you know how to successfully create a forecast set. 
+
+ℹ️ Question sets generated before `2025-10-26` contained combination questions, as described in the paper. To test your setup, after reading in the questions, remove the combination questions before proceeding (do this by removing questions that have an array value for the "id" field).
 
 ⚠️ Unfortunately, we won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works well beforehand.
 
