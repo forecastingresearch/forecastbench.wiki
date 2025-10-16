@@ -29,7 +29,7 @@ Follow the steps below using a [previously-released question set](https://github
 
 ⚠️ Unfortunately, we won't always be able to respond to emails on the forecast due date, so it would be best to ensure your code works well beforehand.
 
-⚠️ For your model to be included on the leaderboard, it _must_ provide the requested forecasts for at least 95% of questions in the question set. It must also provide forecasts on at least 95% of standard (non-combo) dataset questions and at least 95% of standard (non-combo) market questions.
+⚠️ For your model to be included on the leaderboard, it _must_ provide the requested forecasts for at least 95% of market questions and at least 95% of dataset questions.
 
 ⚠️ Any missing forecasts will be imputed a forecast value of $0.5$.
 
@@ -58,18 +58,16 @@ The question set is of the format (also described in Appendix B of [the paper](h
     }
 }
 ```
-There are two types of questions: [standard](How-to-submit-to-ForecastBench#51-standard-questions) questions and [combination](How-to-submit-to-ForecastBench#52-combination-questions) questions. Each standard and combination questions is described by the data dictionary below. Standard questions have a string value for their `id` field whereas combination questions contain an array of strings of length $2$ in the `id` field and contain two standard question objects in their `combination_of` field. 
-
-There are $1,000$ questions in the `"questions"` array.
+There are $500$ questions in the `"questions"` array: $250$ market questions and $250$ dataset questions. Each question is described by the data dictionary below. 
 
 ```json
 {
     "id": {
-        "description": "A unique identifier string given `source`. If instead of a string it's an array of strings, then this is a combination question and `combination_of` will contain one question per id in the array of strings. Required.",
-        "type": "string | array<string>"
+        "description": "A unique identifier string given `source`. Required.",
+        "type": "string"
     },
     "source": {
-        "description": "Where the data comes from. e.g. 'metaculus'. Required.",
+        "description": "Where the data comes from. e.g. 'acled'. Required.",
         "type": "string"
     },
     "question": {
@@ -77,7 +75,7 @@ There are $1,000$ questions in the `"questions"` array.
         "type": "string"
     },
     "resolution_criteria": {
-        "description": "ForecastBench resolution criteria. Specifies how forecasts will be evaluated for each question type. 'N/A' for combination questions; the resolution criteria is described for each individual question in the 'combination_of' field. e.g. 'Resolves to the value calculated from the ACLED dataset once the data is published.' Required.",
+        "description": "ForecastBench resolution criteria. Specifies how forecasts will be evaluated for each question type. e.g. 'Resolves to the value calculated from the ACLED dataset once the data is published.' Required.",
         "type": "string"
     },
     "background": {
@@ -116,10 +114,6 @@ There are $1,000$ questions in the `"questions"` array.
         "description": "A prompt that presents the source of this question, used in the human survey and provided here for completeness. Required.",
         "type": "string"
     },
-    "combination_of": {
-        "description": "An array of valid questions, as defined by this very data dictionary. Default: 'N/A'",
-        "type": "array<object>"
-    },
     "resolution_dates": {
         "description": "The resolution dates for which forecasts should be provided for this forecast question. Only used for dataset questions. 'N/A' value for market questions. e.g. ['2024-01-08', '2024-01-31', '2024-03-31', '2024-06-29', '2024-12-31', '2026-12-31', '2028-12-30', '2033-12-29']. Required.",
         "type": "array<string> | string"
@@ -141,6 +135,8 @@ with open(question_set_filename, "r", encoding="utf-8") as f:
 forecast_due_date = question_set["forecast_due_date"]
 question_set_name = question_set["question_set"]
 df = pd.DataFrame(question_set["questions"])
+
+assert len(df) == 500
 ```
 
 You have 24 hours to generate and upload your forecasts for this question set.
@@ -171,7 +167,7 @@ Your forecast set should contain the 5 keys defined by the following data dictio
     ]
 }
 ```
-The keys `organization`, `model`, and `model_organization` will appear directly on the leaderboard as written here.
+The keys `organization` and `model` will be used to find the appropriate logo for the leaderboard. The key `model_organization` will appear directly on the leaderboard as written here.
 
 `question_set` contains the value of `question_set` from the question set file (`question_set_name` from the [snippet above](How-to-submit-to-ForecastBench#read-the-question-set-helpful-snippet)).
 
@@ -180,10 +176,10 @@ The forecasts are contained in an array of JSON objects under the `forecasts` ke
 {
     "id": {
         "description": "A unique identifier string given `source`, corresponding to the `id` from the question in the question set that's being forecast. e.g. 'd331f271'. Required.",
-        "type": "string | array<string>"
+        "type": "string"
     },
     "source": {
-        "description": "Where the data comes from, corresponding to the `source` from the question in the question set that's being forecast. e.g. 'metaculus'. Required.",
+        "description": "The `source` from the question in the question set that's being forecast. e.g. 'acled'. Required.",
         "type": "string"
     },
     "forecast": {
@@ -198,85 +194,72 @@ The forecasts are contained in an array of JSON objects under the `forecasts` ke
         "description": "The rationale underlying the forecast. e.g. ''. Optional.",
         "type": "string | null"
     },
-    "direction": {
-        "description": "If `id` is a string, the value here should be `null`. If `id` has an array value, then this is a forecast on a combination question and the value here should be an array of the same length as `id`. Each entry is an integer in {-1, 1}. If the value is 1, it means the forecast is in the normal direction of the question. If the value is -1, it means the forecast is for the negated question. e.g. if `id` is an array of length 2, where Q1 corresponds to the first entry of the array in `id` and Q2 corresponds to the second entry, to provide the forecast for P(¬Q1 AND Q2), the value for `direction` would be [-1, 1]. All possible values are: [1,1], [-1,1], [1,-1], [-1,-1], corresponding to the 4 Boolean combinations of the two questions in the `id` array. e.g. [1,1]. Default: null. Required.",
-        "type": "array<number> | null"
-    }
 }
 ```
 
 # 5. Forecasts
 
-There are two question _types_ in the question set and two general _sources_ from which the questions come:
-1. __types__: [standard](How-to-submit-to-ForecastBench#51-standard-questions) and [combination](How-to-submit-to-ForecastBench#52-combination-questions);
-1. __sources__: market and dataset.
+There are two _question types_ in the question set:
+1. market: questions sourced from forecasting platforms
+1. dataset: questions generated from time series
 
-The number of forecasts to provide depends on both the _type_ and _source_ of a question and is summarized in the table below.
+The number of forecasts to provide depends on both the _type_ and is summarized in the table below.
 
-|         | Standard | Combination |
-| ------- | -------- | ----------- |
-| Market  | [1](./How-to-submit-to-ForecastBench#511-standard-market-questions-1-forecast)      | [4](How-to-submit-to-ForecastBench#521-combination-market-questions-4-forecasts)         |
-| Dataset | $\le$ [8](How-to-submit-to-ForecastBench#512-standard-dataset-questions--8-forecasts)  | $\le$ [32](How-to-submit-to-ForecastBench#522-combination-dataset-questions--32-forecasts)    |
+|         | Standard |
+| ------- | -------- |
+| Market  | [1](./How-to-submit-to-ForecastBench#511-standard-market-questions-1-forecast) |
+| Dataset | $\le$ [8](How-to-submit-to-ForecastBench#512-standard-dataset-questions--8-forecasts) |
 
 The links above take you directly to the sections explaining why that number of forecasts are required. In short:
-* Standard market question: 1 forecast of the final outcome ($1$ forecast)
-* Standard dataset question: 1 forecast at each of 8 resolution dates ($\le8$ forecasts)
-* Combination market question: 1 forecast of the final outcome for each of the 4 Boolean combinations of the two questions that comprise the combination question ($4$ forecasts)
-* Combination dataset question: 1 forecast for each of the 4 Boolean combinations of the two questions that comprise the combination question at each of 8 resolution dates. ($\le32$ forecasts)
+* Market question: 1 forecast of the final outcome ($1$ forecast)
+* Dataset question: 1 forecast at each of 8 resolution dates ($\le8$ forecasts)
 * NB: $\le$ for dataset questions because if a series updates less frequently than weekly we'll have 7 resolution dates for that series.
-
-⚠️ At the moment, we are _not_ scoring Combination questions as too much noise was provided by LLMs on these forecasts. Nevertheless, we would still like you to provide forecasts on these questions as we may score them in the future as LLMs improve.
 
 ⚠️ Contrary to what is written in the paper, we are _not_ scoring unresolved market questions; we now wait until the questions resolve before scoring them. This is because scoring the unresolved questions dampened the signal we got from the scores on resolved questions.
 
-## Differentiate between question types and sources (helpful snippet)
+## Differentiate between question types (helpful snippet)
 
-To differentiate between:
-1. __types__: check to see if an entry in the `"id"` field is an instance of a `str` or a `list`
-1. __sources__: check to see whether the `"source"` is a market source or a dataset source.
+To differentiate between __question types__: check to see whether the `"source"` is a market source or a dataset source.
 ```python
 SOURCES = {
     "market": ["infer", "manifold", "metaculus", "polymarket"],
     "dataset": ["acled", "dbnomics", "fred", "wikipedia", "yfinance"],
 }
 
-# question type masks
-standard_mask = df["id"].apply(lambda x: isinstance(x, str))
-combination_mask = df["id"].apply(lambda x: isinstance(x, list))
-
 # question source masks
 market_mask = df["source"].isin(SOURCES["market"])
 dataset_mask = df["source"].isin(SOURCES["dataset"])
 
-df_standard_market = df[standard_mask & market_mask]
-df_standard_dataset = df[standard_mask & dataset_mask]
-df_combination_market = df[combination_mask & market_mask]
-df_combination_dataset = df[combination_mask & dataset_mask]
+df_market = df[market_mask]
+df_dataset = df[dataset_mask]
+
+assert len(df_market) == 250
+assert len(df_dataset) == 250
+assert df[~market_mask & ~dataset_mask].empty
 ```
 
-## 5.1. Standard questions
+## 5. Questions
 
-Standard questions are binary questions that ask how likely it is that a given event will (or will not) occur by a specified date.
+The forecasting questions in ForecastBench are binary questions that ask how likely it is that a given event will (or will not) occur by a specified date.
 
-### 5.1.1 Standard _market_ questions: 1 forecast
+### 5.1 _Market_ questions: 1 forecast
 
-For every question in `df_standard_market` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources-helpful-snippet), you should provide your model's forecast of the final outcome of the question.
+For every question in `df_market` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources-helpful-snippet), you should provide your model's forecast of the final outcome of the question.
 
-👀 An example forecast for a standard market question would look like:
+👀 An example forecast for a market question would look like:
 ```json
 {
     "id": "14364",
     "source": "metaculus",
     "forecast": 0.32,
     "resolution_date": null,
-    "reasoning": null,
-    "direction": null
+    "reasoning": null
 }
 ```
 
-### 5.1.2 Standard _dataset_ questions: ≤ 8 forecasts
+### 5.2 _Dataset_ questions: ≤ 8 forecasts
 
-For every question in `df_standard_dataset` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources-helpful-snippet), you should provide your model's forecast of the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. There are typically $8$ resolution dates:
+For every question in `df_dataset` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources-helpful-snippet), you should provide your model's forecast of the final outcome of the question _at each resolution date_ listed in the `"resolution_dates"` field. There are typically $8$ resolution dates:
 
 $$
 \left\lbrace \texttt{forecast due date} + d\ \texttt{days} \mid d \in \left\lbrace 7,30,90,180,365,1095,1825,3650 \right\rbrace \right\rbrace
@@ -291,263 +274,56 @@ Note, however, that the number of resolution dates present (and hence the number
     "source": "yfinance",
     "forecast": 0.53,
     "resolution_date": "2025-03-09",
-    "reasoning": null,
-    "direction": null
+    "reasoning": null
 },
 {
     "id": "WFC",
     "source": "yfinance",
     "forecast": 0.55,
     "resolution_date": "2025-04-01",
-    "reasoning": null,
-    "direction": null
+    "reasoning": null
 },
 {
     "id": "WFC",
     "source": "yfinance",
     "forecast": 0.57,
     "resolution_date": "2025-05-31",
-    "reasoning": null,
-    "direction": null
+    "reasoning": null
 },
 {
     "id": "WFC",
     "source": "yfinance",
     "forecast": 0.59,
     "resolution_date": "2025-08-29",
-    "reasoning": null,
-    "direction": null
+    "reasoning": null
 },
 {
     "id": "WFC",
     "source": "yfinance",
     "forecast": 0.63,
     "resolution_date": "2026-03-02",
-    "reasoning": null,
-    "direction": null
+    "reasoning": null
 },
 {
     "id": "WFC",
     "source": "yfinance",
     "forecast": 0.67,
     "resolution_date": "2028-03-01",
-    "reasoning": null,
-    "direction": null
+    "reasoning": null
 },
 {
     "id": "WFC",
     "source": "yfinance",
     "forecast": 0.7,
     "resolution_date": "2030-03-01",
-    "reasoning": null,
-    "direction": null
+    "reasoning": null
 },
 {
     "id": "WFC",
     "source": "yfinance",
     "forecast": 0.72,
     "resolution_date": "2035-02-28",
-    "reasoning": null,
-    "direction": null
-}
-```
-
-## 5.2. Combination questions
-
-Combination questions are named as such because we combine $2$ standard questions into a single question. Here you are to provide a forecast for the Boolean combinations of the $2$ questions:
-| Boolean combination                 | Direction   |
-| ----------------------------------- | ----------- |
-| $P(Q_1 \land Q_2)$                  | $[1, 1]$    |
-| $P(Q_1 \land \neg Q_2)$             | $[1, -1]$   |
-| $P(\neg Q_1 \land Q_2)$             | $[-1, 1]$   |
-| $P(\neg Q_1 \land \neg Q_2)$        | $[-1, -1]$  |
-
-where $Q_1$ corresponds to the first entry of the array in the `"id"` field and $Q_2$ corresponds to the second. In the forecast you provide, the `"direction"` field determines which of the Boolean combinations the forecast corresponds to.
-     
-Combination questions are composed of standard questions that are either in `df_standard_market` or `df_standard_dataset` (i.e., you will already have generated forecasts for these questions). What's more, combination questions only combine questions _within_ a source (e.g., two Manifold questions, two ACLED questions, etc.).
-
-### 5.2.1 Combination _market_ questions: 4 forecasts
-
-For every question in `df_combination_market` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources-helpful-snippet), you should provide your model's forecast of the final outcome of the question for the Boolean combinations of the $2$ questions. Hence, you are to provide $4$ forecasts.
-
-👀 An example forecast for a combination market question would look like:
-```json
-{
-    "id": [
-        "orkfisZxTY9ratCDidWK",
-        "szUrSgdNQDBxn14E5D7E"
-    ],
-    "source": "manifold",
-    "forecast": 0.05,
-    "resolution_date": null,
-    "reasoning": null,
-    "direction": [
-        1,
-        1
-    ]
-},
-{
-    "id": [
-        "orkfisZxTY9ratCDidWK",
-        "szUrSgdNQDBxn14E5D7E"
-    ],
-    "source": "manifold",
-    "forecast": 0.62,
-    "resolution_date": null,
-    "reasoning": null,
-    "direction": [
-        1,
-        -1
-    ]
-},
-{
-    "id": [
-        "orkfisZxTY9ratCDidWK",
-        "szUrSgdNQDBxn14E5D7E"
-    ],
-    "source": "manifold",
-    "forecast": 0.09,
-    "resolution_date": null,
-    "reasoning": null,
-    "direction": [
-        -1,
-        1
-    ]
-},
-{
-    "id": [
-        "orkfisZxTY9ratCDidWK",
-        "szUrSgdNQDBxn14E5D7E"
-    ],
-    "source": "manifold",
-    "forecast": 0.4734,
-    "resolution_date": null,
-    "reasoning": null,
-    "direction": [
-        -1,
-        -1
-    ]
-}
-
-```
-
-### 5.2.2 Combination _dataset_ questions: ≤ 32 forecasts
-
-For every question in `df_combination_dataset` from the [snippet above](How-to-submit-to-ForecastBench#differentiate-between-question-types-and-sources-helpful-snippet), you should provide your model's forecast of the final outcome of the question _at each resolution date_ for the Boolean combinations of the $2$ questions. Given there are 4 Boolean combinations of the questions and typically $8$ resolution dates in `resolution_dates`, you will thus typically need to provide $32$ forecasts for each such question.
-
-👀 An example response to a combination dataset question with 2 resolution dates (no questions have only 2 resolution dates, just showing 2 for brevity) would look like:
-```json
-{
-    "id": [
-        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
-        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
-    ],
-    "source": "acled",
-    "forecast": 0.5,
-    "resolution_date": "2024-07-28",
-    "reasoning": null,
-    "direction": [
-        1,
-        1
-    ]
-},
-{
-    "id": [
-        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
-        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
-    ],
-    "source": "acled",
-    "forecast": 0.5,
-    "resolution_date": "2024-07-28",
-    "reasoning": null,
-    "direction": [
-        1,
-        -1
-    ]
-},
-{
-    "id": [
-        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
-        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
-    ],
-    "source": "acled",
-    "forecast": 0.5,
-    "resolution_date": "2024-07-28",
-    "reasoning": null,
-    "direction": [
-        -1,
-        1
-    ]
-},
-{
-    "id": [
-        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
-        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
-    ],
-    "source": "acled",
-    "forecast": 0.5,
-    "resolution_date": "2024-07-28",
-    "reasoning": null,
-    "direction": [
-        -1,
-        -1
-    ]
-},
-{
-    "id": [
-        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
-        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
-    ],
-    "source": "acled",
-    "forecast": 0.5,
-    "resolution_date": "2024-08-20",
-    "reasoning": null,
-    "direction": [
-        1,
-        1
-    ]
-},
-{
-    "id": [
-        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
-        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
-    ],
-    "source": "acled",
-    "forecast": 0.5,
-    "resolution_date": "2024-08-20",
-    "reasoning": null,
-    "direction": [
-        1,
-        -1
-    ]
-},
-{
-    "id": [
-        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
-        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
-    ],
-    "source": "acled",
-    "forecast": 0.5,
-    "resolution_date": "2024-08-20",
-    "reasoning": null,
-    "direction": [
-        -1,
-        1
-    ]
-},
-{
-    "id": [
-        "4204aec5ff81b3d331f27141b072979d838ed95bcd0de36e887ca9a70523060a",
-        "679aca5c46d7e9a3966503abc06f64d74369b3c5ea29ffbc5607c7497927975c"
-    ],
-    "source": "acled",
-    "forecast": 0.5,
-    "resolution_date": "2024-08-20",
-    "reasoning": null,
-    "direction": [
-        -1,
-        -1
-    ]
+    "reasoning": null
 }
 ```
 
