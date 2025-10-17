@@ -1,3 +1,8 @@
+# 2025-10-17
+
+## Removal of combination questions
+Combination questions have been removed from the question set because they were not being scored on the leaderboard. We plan to include them in a future version of the benchmark. Consequently, there are now $500$ questions to forecast in the question set as opposed to $1,000$. The first question set without combination questions will be released on `2025-10-26`.
+
 # 2025-10-07
 
 ## Scoring method: difficulty-adjusted Brier score
