@@ -155,7 +155,8 @@ A forecast set is the ensemble of all of your forecasts on a question set, and w
 Your uploaded forecast set should be a JSON file named like `<<forecast_due_date>>.<<organization>>.<<N>>.json`, where:
 * `forecast_due_date` is the forecast due date associated with the question set (`forecast_due_date` from the [snippet above](How-to-submit-to-ForecastBench#read-the-question-set-helpful-snippet))
 * `organization` is your organization's name
-* `N` is the number of this forecast set; only important if you submit more than one forecast set per forecast due date.
+* `N` is the number of this forecast set; only important if you submit more than one forecast set per forecast due date. 
+  * ⚠️ You may submit up to $3$ forecast sets per round. If you submit more than $3$, we will only consider the first $3$ files in alphabetical order.
 
 
 ## 4.2 Forecast set data dictionary
