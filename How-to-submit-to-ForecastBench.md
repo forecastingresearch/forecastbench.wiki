@@ -338,3 +338,5 @@ Note, however, that the number of resolution dates present (and hence the number
 Upload your forecast set to your GCP bucket folder.
 
 ⚠️ To be considered for the leaderboard, your uploaded forecast set must have a timestamp on or before 23:59:59 UTC on the forecast due date.
+
+⚠️ If you run into a problem uploading to your bucket, or if you're generating forecasts for this round but have not notified us beforehand, please email your forecast file to [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org) before 23:59:59 UTC on the forecast due date. NB: you may need to set all reasoning values to `null` to ensure your forecast file is not too large to be emailed.
