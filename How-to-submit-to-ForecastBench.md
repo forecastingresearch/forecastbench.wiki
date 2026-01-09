@@ -13,11 +13,12 @@ Some participants have decided to share their forecasting code. Feel free to [pe
 
 # 1. Contact Us
 
-To participate, a team must contact [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org) with the list of email addresses that should be allowed to upload their team's forecasts.
+To participate, a team must contact [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org) with the list of email addresses that should be allowed to upload their team's forecasts. If you'd like to [submit anonymously](How-to-submit-to-ForecastBench#61-anonymous-submissions), please specify that too.
 
 In response, they'll be provided
 1. a folder on a GCP Cloud Storage bucket to which they should upload their forecast set, and
 1. the next _forecast due date_ (every two weeks starting 2025-03-02).
+1. if submitting anonymously, your anonymous organization name.
 
 💡 When you receive the response email, ensure you can log into GCP and upload a test file to your bucket to ensure the process goes smoothly. Feel free to reach out with any followup questions.
 
@@ -174,6 +175,8 @@ Your forecast set should contain the 5 keys defined by the following data dictio
 }
 ```
 The keys `organization` and `model_organization` will be used to find the appropriate logo for the leaderboard. The key `model` will appear directly on the leaderboard as written here.
+
+⚠️ If submitting anonymously, use the organization name provided for both `organization` and `model_organization`.
 
 ⚠️ The value provided for `model` must be accurate on submission and may not be changed after results are posted.
 
