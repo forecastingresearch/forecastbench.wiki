@@ -173,7 +173,9 @@ Your forecast set should contain the 5 keys defined by the following data dictio
     ]
 }
 ```
-The keys `organization` and `model` will be used to find the appropriate logo for the leaderboard. The key `model_organization` will appear directly on the leaderboard as written here.
+The keys `organization` and `model_organization` will be used to find the appropriate logo for the leaderboard. The key `model` will appear directly on the leaderboard as written here.
+
+⚠️ The value provided for `model` must be accurate on submission and may not be changed after results are posted.
 
 `question_set` contains the value of `question_set` from the question set file (`question_set_name` from the [snippet above](How-to-submit-to-ForecastBench#read-the-question-set-helpful-snippet)).
 
@@ -342,3 +344,17 @@ Upload your forecast set to your GCP bucket folder.
 ⚠️ You may submit a maximum of 3 forecast sets per round. If more than 3 forecast sets are submitted, we'll only consider the first 3 in alphabetical order by filename.
 
 ⚠️ If you run into a problem uploading to your bucket, or if you're generating forecasts for this round but have not notified us beforehand, please email your forecast file to [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org) before 23:59:59 UTC on the forecast due date. NB: you may need to set all reasoning values to `null` to ensure your forecast file is not too large to be emailed.
+
+⚠️ The value provided for `model` must be accurate on submission and may not be changed after results are posted.
+
+## 6.1 Anonymous submissions
+
+It is possible to submit anonymously to ForecastBench.
+
+To submit anonymously, we will assign you the organization name `Anonymous N` and you would use that for both the `organization` and `model_organizaiton` in the forecast file you submit. Those are the values that map to the `Team` and `Org` columns of the [tournament leaderboard](https://www.forecastbench.org/tournament/). 
+
+By default, anonymous submissions do not appear on the leaderboard. A checkbox must be selected to view their performance.
+
+Anonymous submissions cannot be de-anonymized at a later date. In other words, once the forecast due date has passed, the `organization`, `model_organizaiton`, and `model` fields are fixed. If at a later date you decide to submit forecasts under your organization's name, those forecasts will not be associated with the forecasts that were submitted anonymously.
+
+Finally, the Forecasting Research Institute commits not to publicly name, reference, or otherwise identify any anonymous entity’s organizational identity or personnel in connection with this submission.
