@@ -1,5 +1,11 @@
+# 2026-02-19
+
+## Improve sampling
+Our sampling method for questions pulled from market sources suffered from end of year effects, where many questions were resolved at the end of the year. We now use stratified sampling to have a better distribution of questions across time.
+
 # 2025-11-19
 
+## Limit submissions per round
 For all future rounds, each team is limited to $3$ submissions per round. If more than $3$ forecast sets are uploaded, we will only consider the first $3$ in alphabetical order by filename.
 
 # 2025-10-17
