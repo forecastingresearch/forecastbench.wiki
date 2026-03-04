@@ -1,7 +1,12 @@
+# 2026-03-04
+
+## Use the Brier Index to display results
+While our scoring method remains unchanged, we have started using the [Brier Index](https://forecastingresearch.substack.com/introducing-the-brier-index) to make leaderboard results more interpretable. See [`3007a70`](https://github.com/forecastingresearch/forecastbench/commit/3007a702bd2c2c298d657a71d9bd8dea0bef2da8).
+
 # 2026-02-19
 
 ## Improve sampling
-Our sampling method for questions pulled from market sources suffered from end of year effects, where many questions were resolved at the end of the year. We now use stratified sampling to have a better distribution of questions across time.
+Our sampling method for questions pulled from market sources suffered from end of year effects, where many questions were resolved at the end of the year. We now use stratified sampling to have a better distribution of questions across time. See [`890d263`](https://github.com/forecastingresearch/forecastbench/commit/890d263b89db813f2ba701e38a1f01d670402278).
 
 # 2025-11-19
 
