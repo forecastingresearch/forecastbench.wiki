@@ -1,5 +1,10 @@
 # 2026-03-04
 
+## Require a minimum of 50 resolved market questions
+Following the change in sampling method to account for end-of-year effects on forecasting platform questions (mentioned in the [Changelog on 2026-02-19](#2026-02-19)) , we have introduced a minimum requirement of $50$ resolved market questions per forecasting round for models to be included on the leaderboard.
+
+# 2026-03-04
+
 ## Use the Brier Index to display results
 While our scoring method remains unchanged, we have started using the [Brier Index](https://forecastingresearch.substack.com/introducing-the-brier-index) to make leaderboard results more interpretable. See [`3007a70`](https://github.com/forecastingresearch/forecastbench/commit/3007a702bd2c2c298d657a71d9bd8dea0bef2da8).
 
