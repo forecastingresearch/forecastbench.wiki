@@ -1,7 +1,7 @@
 # 2026-03-04
 
 ## Require a minimum of 50 resolved market questions
-Following the change in sampling method to account for end-of-year effects on forecasting platform questions (mentioned in the [Changelog on 2026-02-19](#2026-02-19)) , we have introduced a minimum requirement of $50$ resolved market questions per forecasting round for models to be included on the leaderboard.
+Following the change in sampling method to account for end-of-year effects on forecasting platform questions (mentioned in the [Changelog on 2026-02-19](#2026-02-19)) , we have introduced a minimum requirement of $50$ resolved market questions per forecasting round for models to be included on the leaderboard. See [`ea79cf3`](https://github.com/forecastingresearch/forecastbench/commit/ea79cf3ed1b93b934fafc759a8dd30f284407092).
 
 # 2026-03-04
 
