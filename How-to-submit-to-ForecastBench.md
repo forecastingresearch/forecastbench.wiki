@@ -41,6 +41,8 @@ Follow the steps below using a [previously-released question set](https://github
 
 ⚠️ Any missing forecasts will be imputed a forecast value of $0.5$.
 
+⚠️ Please note that the model name you provide may not be changed once it has posted to the leaderboard.
+
 # 3. Download the question set
 
 At **0:00 UTC on the _forecast due date_**, navigate to https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/question_sets to download the latest question set. The question set will be named like `<<forecast_due_date>>-llm.json`.
