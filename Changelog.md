@@ -1,3 +1,8 @@
+# 2026-05-20
+
+## Estimate question difficulty for market questions on the Baseline leaderboard via two-way fixed effects
+We use the market Brier to estimate question difficulty on the Tournament leaderboard. But, for the Baseline leaderboard, models face additional difficulty in that they have absolutely no context with which to forecast beyond their training cutoff. Hence use the two-way fixed effects model to estimate question difficulty in this context. More at Issue [#190](https://github.com/forecastingresearch/forecastbench/issues/190). See [`6564a98`](https://github.com/forecastingresearch/forecastbench/commit/6564a9841bf1e85c29f717d12f9ddfb441757f4a).
+
 # 2026-03-05
 
 ## Require a minimum of 50 resolved market questions
