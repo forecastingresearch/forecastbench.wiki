@@ -13,9 +13,9 @@ Some participants have decided to share their forecasting code. Feel free to [pe
 
 # 1. Contact Us
 
-To participate, a team must contact [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org) with the list of email addresses that should be allowed to upload their team's forecasts. As our upload system runs on GCP, the email address(es) that will have upload permissions must be Google-based (Gmail or hosted on Google Workspace).
-
-If you'd like to [submit anonymously](How-to-submit-to-ForecastBench#61-anonymous-submissions), please specify that too.
+To participate, a team must contact [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org) with:
+1. the list of email addresses that should be allowed to upload their team's forecasts. As our upload system runs on GCP, the email address(es) that will have upload permissions must be Google-based (Gmail or hosted on Google Workspace).
+1. the name of the organizaiton they'll be submitting under or, if the team would like to [submit anonymously](How-to-submit-to-ForecastBench#61-anonymous-submissions), they should specify so in the email.
 
 In response, they'll be provided
 1. a folder on a GCP Cloud Storage bucket to which they should upload their forecast set, and
