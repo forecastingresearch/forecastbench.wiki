@@ -1,3 +1,8 @@
+# 2026-08-05
+
+## Infer / RAND Forecasting Initiative removed as source
+The RAND Forecasting Initiative concluded on July 31, 2026; API access was removed and markets stopped updating. Consequentnly, 2026-08-02 was the last question set to contain questions from this source. More at Issue [#274](https://github.com/forecastingresearch/forecastbench/issues/274) and [#275](https://github.com/forecastingresearch/forecastbench/issues/275). See [`1b6d84b`](https://github.com/forecastingresearch/forecastbench/commit/1b6d84b0f31c12588959c2962b4676ef602bddeb).
+
 # 2026-05-20
 
 ## Estimate question difficulty for market questions on the Baseline leaderboard via two-way fixed effects
