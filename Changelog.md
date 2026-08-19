@@ -1,7 +1,12 @@
+# 2026-08-19
+
+## Kalshi added as source
+Kalshi was added on a source. It will first appear in the question set due on 2026-08-30. More at Issue [#8](https://github.com/forecastingresearch/forecastbench/issues/8). See [`57e8d49`](https://github.com/forecastingresearch/forecastbench/commit/57e8d49c275e07f04ea7d213b844a231f2b0a303).
+
 # 2026-08-05
 
 ## Infer / RAND Forecasting Initiative removed as source
-The RAND Forecasting Initiative concluded on July 31, 2026; API access was removed and markets stopped updating. Consequentnly, 2026-08-02 was the last question set to contain questions from this source. More at Issue [#274](https://github.com/forecastingresearch/forecastbench/issues/274) and [#275](https://github.com/forecastingresearch/forecastbench/issues/275). See [`1b6d84b`](https://github.com/forecastingresearch/forecastbench/commit/1b6d84b0f31c12588959c2962b4676ef602bddeb).
+The RAND Forecasting Initiative concluded on July 31, 2026; API access was removed and markets stopped updating. Consequently, 2026-08-02 was the last question set to contain questions from this source. More at Issue [#274](https://github.com/forecastingresearch/forecastbench/issues/274) and [#275](https://github.com/forecastingresearch/forecastbench/issues/275). See [`1b6d84b`](https://github.com/forecastingresearch/forecastbench/commit/1b6d84b0f31c12588959c2962b4676ef602bddeb).
 
 # 2026-05-20
 
