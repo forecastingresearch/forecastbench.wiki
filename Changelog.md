@@ -1,7 +1,7 @@
 # 2026-08-19
 
-## Kalshi added as source
-Kalshi was added on a source. It will first appear in the question set due on 2026-08-30. More at Issue [#8](https://github.com/forecastingresearch/forecastbench/issues/8). See [`57e8d49`](https://github.com/forecastingresearch/forecastbench/commit/57e8d49c275e07f04ea7d213b844a231f2b0a303).
+## Kalshi added as question source
+Kalshi was added on a market question source. It will first appear in the question set due on 2026-08-30. More at Issue [#8](https://github.com/forecastingresearch/forecastbench/issues/8). See [`57e8d49`](https://github.com/forecastingresearch/forecastbench/commit/57e8d49c275e07f04ea7d213b844a231f2b0a303).
 
 # 2026-08-05
 
