@@ -239,7 +239,7 @@ The links above take you directly to the sections explaining why that number of 
 To differentiate between __question types__: check to see whether the `"source"` is a market source or a dataset source.
 ```python
 SOURCES = {
-    "market": ["infer", "manifold", "metaculus", "polymarket"],
+    "market": ["kalshi", "manifold", "metaculus", "polymarket"],
     "dataset": ["acled", "dbnomics", "fred", "wikipedia", "yfinance"],
 }
 
