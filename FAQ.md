@@ -10,3 +10,6 @@ Once a model has been scored (starting 10 days after the submission), we cannot 
 
 # Can you change our anonymous submission to be public?
 We can do this within 10 days of your submission but, once your submission has been scored, we can no longer change the organization.
+
+# Can you accept my forecast set even though I missed the submission deadline by 1 second?
+Given that we want to ensure a level playing field for all participants, we unfortunately cannot accept submissions that come in after the deadline of 23:59:59 on the forecast due date.
