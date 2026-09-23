@@ -1,3 +1,8 @@
+# 2026-09-23
+
+## Expand dbnomics questions
+Add new questions from dbnomics. See [`ee2f0d747`](https://github.com/forecastingresearch/forecastbench/commit/ee2f0d7472ace1fde4496f46cdfa2fe0bd11f159).
+
 # 2026-08-19
 
 ## Kalshi added as question source
