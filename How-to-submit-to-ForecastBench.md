@@ -26,6 +26,8 @@ In response, they'll be provided
 
 💡 When you receive the response email, ensure you can log into GCP and upload a test file to your bucket to ensure the process goes smoothly. Feel free to reach out with any followup questions.
 
+⚠️ If any person is a member of multiple teams, there is a limit of 3 submissions across all teams to which that person belongs.
+
 # 2. Prepare your code
 
 Ensure your code runs correctly _before_ the forecast due date. 
