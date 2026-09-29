@@ -13,20 +13,16 @@ Some participants have decided to share their forecasting code. Feel free to [pe
 
 # 1. Contact Us
 
-To participate, a team must contact [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org) with:
-1. the list of email addresses that should be allowed to upload their team's forecasts. As our upload system runs on GCP, the email address(es) that will have upload permissions must be Google-based (Gmail or hosted on Google Workspace).
-1. the name of the organizaiton they'll be submitting under or, if the team would like to [submit anonymously](How-to-submit-to-ForecastBench#61-anonymous-submissions), they should specify so in the email.
-1. the organization's website if not submitting anonymously. If your organization does not have a public presence, then you must [submit anonymously](How-to-submit-to-ForecastBench#61-anonymous-submissions).
-1. a square logo for your organization (ideally an .svg)
+To participate, a team must register via the form at [https://register.forecastbench.org/](https://register.forecastbench.org/). We're currently testing out this registration process. Please complete the form and, if you don't receive a confirmation email within 24 hours, don't hesitate to reach out to us via [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org).
 
-In response, they'll be provided
+Within 24 hours, you should receive an email with:
 1. a folder on a GCP Cloud Storage bucket to which they should upload their forecast set, and
 1. the next _forecast due date_ (every two weeks starting 2025-03-02).
 1. if submitting anonymously, your anonymous organization name.
 
-💡 When you receive the response email, ensure you can log into GCP and upload a test file to your bucket to ensure the process goes smoothly. Feel free to reach out with any followup questions.
+💡 When you receive the response email, ensure you can log into GCP and upload a test file to your bucket to ensure the process goes smoothly. Feel free to reach out with any followup questions via [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org)
 
-⚠️ If any person is a member of multiple teams, there is a limit of 3 submissions across all teams to which that person belongs.
+⚠️ Note: If any person is a member of multiple teams, there is a limit of 3 submissions across all teams to which that person belongs.
 
 # 2. Prepare your code
 
