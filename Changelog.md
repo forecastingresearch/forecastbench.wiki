@@ -1,3 +1,25 @@
+# 2026-10-05
+
+## Add SerpApi questions
+Add new questions from SerpApi. See [`93bd525a6`](https://github.com/forecastingresearch/forecastbench/commit/93bd525a6c8631a8b88a6eb17cb744ce6162f571).
+
+# 2026-10-02
+
+## Add new yfinance questions
+Added new yfinance questions. See [`709be4f93`](https://github.com/forecastingresearch/forecastbench/commit/709be4f93aa01b60218360fb8103b9db59e8e50d) and [`de4588416`](https://github.com/forecastingresearch/forecastbench/commit/de4588416bbae7d8954d9a773bdca08b7b172a78).
+
+## Remove certain types of questions from ACLED and dbnomics
+Remove low probability questions from ACLED and seasonal weather questions from dbnomics. See [`c73a6367a`](https://github.com/forecastingresearch/forecastbench/commit/c73a6367a049dbf8bc95aa15e22f223411387000).
+
+# 2026-09-30
+## Reduce forecast horizon on dataset questions
+Previously, dataset questions asked for forecasts [7, 30, 90, 180, 365, 1095, 1825, 3650] days in the future. We now only ask for forecasts [7, 30, 90, 180, 365] days in the future for these questions. See [`b7ea08ea8`](https://github.com/forecastingresearch/forecastbench/commit/b7ea08ea8d91b55c57957e17fd8d9fc4abe52f44).
+
+# 2026-09-24
+
+## Removed yfinance and manifold questions
+Dropped yfinance questions. See [`709be4f93`](https://github.com/forecastingresearch/forecastbench/commit/709be4f93aa01b60218360fb8103b9db59e8e50d). Dropped Manifold questions. See [`eea35ff78`](https://github.com/forecastingresearch/forecastbench/commit/eea35ff783eaec9fbc6f6b46e8c0cbbbff872129).
+
 # 2026-09-23
 
 ## Expand dbnomics questions
