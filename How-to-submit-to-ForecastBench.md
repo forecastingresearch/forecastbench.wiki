@@ -13,16 +13,18 @@ Some participants have decided to share their forecasting code. Feel free to [pe
 
 # 1. Contact Us
 
-To participate, a team must register via the form at [https://register.forecastbench.org/](https://register.forecastbench.org/). We're currently testing out this registration process. Please complete the form and, if you don't receive a confirmation email within 24 hours, don't hesitate to reach out to us via [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org).
+To participate, a team must register via the form at [https://register.forecastbench.org/](https://register.forecastbench.org/). 
 
 Within 24 hours, you should receive an email with:
-1. a folder on a GCP Cloud Storage bucket to which they should upload their forecast set, and
-1. the next _forecast due date_ (every two weeks starting 2025-03-02).
-1. if submitting anonymously, your anonymous organization name.
+1. a folder on a GCP Cloud Storage bucket to which they should upload their forecast set,
+1. the next _forecast due date_ (every two weeks starting 2025-03-02), and
+1. your anonymous organization name.
 
 💡 When you receive the response email, ensure you can log into GCP and upload a test file to your bucket to ensure the process goes smoothly. Feel free to reach out with any followup questions via [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org)
 
 ⚠️ Note: If any person is a member of multiple teams, there is a limit of 3 submissions across all teams to which that person belongs.
+
+⚠️ Note: You may submit a maximum of 3 forecast sets per forecast round, but only one of these may be submitted non-anonymously.
 
 # 2. Prepare your code
 
