@@ -360,10 +360,15 @@ Upload your forecast set to your GCP bucket folder.
 
 It is possible to submit anonymously to ForecastBench.
 
-To submit anonymously, we will assign you the organization name `Anonymous N` and you would use that for both the `organization` and `model_organizaiton` in the forecast file you submit. Those are the values that map to the `Team` and `Org` columns of the [tournament leaderboard](https://www.forecastbench.org/tournament/). 
+To submit anonymously, we will assign you an anonymous number `N` and you should use that for both the `organization` and `model_organization` in the forecast file you submit:
+```
+"organization": "Anonymous {N}",
+"model_organization": "Anonymous {N}",
+```
+Those are the values that map to the `Team` and `Org` columns of the [tournament leaderboard](https://www.forecastbench.org/tournament/). Your submitted file should be named `<<forecast_due_date>>.anonymous-{N}.<<i>>.json`, where `i` $\in \\{1,2,3\\}$.
 
 By default, anonymous submissions do not appear on the leaderboard. A checkbox must be selected to view their performance.
 
-Anonymous submissions cannot be de-anonymized at a later date. In other words, once the forecast due date has passed, the `organization`, `model_organizaiton`, and `model` fields are fixed. If at a later date you decide to submit forecasts under your organization's name, those forecasts will not be associated with the forecasts that were submitted anonymously.
+Anonymous submissions cannot be de-anonymized at a later date. In other words, once the forecast due date has passed, the `organization`, `model_organization`, and `model` fields are fixed. If at a later date you decide to submit forecasts under your organization's name, those forecasts will not be associated with the forecasts that were submitted anonymously.
 
 Finally, the Forecasting Research Institute commits not to publicly name, reference, or otherwise identify any anonymous entity’s organizational identity or personnel in connection with this submission.
