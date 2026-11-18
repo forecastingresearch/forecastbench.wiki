@@ -1,3 +1,7 @@
+# 2026-11-08
+
+Removed the baseline leaderboard which no longer served a purpose as models without web search are relatively handicapped on the benchmark. See [`48e5eed79`](https://github.com/forecastingresearch/forecastbench/commit/48e5eed791ebed8275dbd558b363cd09ab43bc47).
+
 # 2026-10-05
 
 ## Add SerpApi questions
