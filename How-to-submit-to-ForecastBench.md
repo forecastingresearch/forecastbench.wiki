@@ -360,7 +360,7 @@ Upload your forecast set to your GCP bucket folder.
 
 ## 6.1 Anonymous submissions
 
-It is possible to submit anonymously to ForecastBench.
+It is possible to submit anonymously to ForecastBench. Anonymous submissions are not considered official.
 
 To submit anonymously, we will assign you an anonymous number `N` and you should use that for both the `organization` and `model_organization` in the forecast file you submit:
 ```
@@ -373,4 +373,4 @@ By default, anonymous submissions do not appear on the leaderboard. A checkbox m
 
 Anonymous submissions cannot be de-anonymized at a later date. In other words, once the forecast due date has passed, the `organization`, `model_organization`, and `model` fields are fixed. If at a later date you decide to submit forecasts under your organization's name, those forecasts will not be associated with the forecasts that were submitted anonymously.
 
-Finally, the Forecasting Research Institute commits not to publicly name, reference, or otherwise identify any anonymous entity’s organizational identity or personnel in connection with this submission.
+Finally, the Forecasting Research Institute commits not to publicly name, reference, or otherwise identify any anonymous entity’s organizational identity or personnel in connection with this submission. If you plan to de-anonymize yourself, please check this with us before you do. We reserve the right to remove de-anonymized submissions from the leaderboard.
