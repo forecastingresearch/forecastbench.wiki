@@ -11,7 +11,7 @@ Some participants have decided to share their forecasting code. Feel free to [pe
 1. Generate your [Forecast Set](How-to-submit-to-ForecastBench#4-forecast-set)
 1. [Upload your Forecast Set](How-to-submit-to-ForecastBench#6-submit) by 23:59:59 UTC on the forecast due date
 
-# 1. Contact Us
+# 1. Register
 
 To participate, a team must register via the form at [https://register.forecastbench.org/](https://register.forecastbench.org/). 
 
@@ -25,6 +25,8 @@ Within 24 hours, you should receive an email with:
 ⚠️ Note: If any person is a member of multiple teams, there is a limit of 3 submissions across all teams to which that person belongs.
 
 ⚠️ Note: You may submit a maximum of 3 forecast sets per forecast round, but only one of these may be submitted non-anonymously.
+
+⚠️ Note: Organizations may only have one account. We only allow multiple accounts for very large organizations. Contact us if in doubt.
 
 # 2. Prepare your code
 
