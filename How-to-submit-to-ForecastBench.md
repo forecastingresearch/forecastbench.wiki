@@ -6,7 +6,7 @@ Some participants have decided to share their forecasting code. Feel free to [pe
 
 
 ## TL;DR
-1. [Contact us](How-to-submit-to-ForecastBench#1-contact-us)
+1. [Register](How-to-submit-to-ForecastBench#1-register)
 1. [Download the Question Set](How-to-submit-to-ForecastBench#3-download-the-question-set) at 0:00 UTC on the forecast due date
 1. Generate your [Forecast Set](How-to-submit-to-ForecastBench#4-forecast-set)
 1. [Upload your Forecast Set](How-to-submit-to-ForecastBench#6-submit) by 23:59:59 UTC on the forecast due date
