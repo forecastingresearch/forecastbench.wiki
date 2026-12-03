@@ -1,3 +1,9 @@
+# 2026-12-03
+
+Applied the changes outlined in Issue [#273](https://github.com/forecastingresearch/forecastbench/issues/273#issuecomment-7375167424) and separately emailed to teams on Nov 13, 2026. As a result, teams may make a maximum of $1$ public submission per round and we will only keep the latest $3$ public submissions per team. If a team has not submitted within the past $180$ days, their models will be available only on the leaderboard in the [forecastbench-datasets repository](https://github.com/forecastingresearch/forecastbench-datasets/). If a team has not submitted within the past $360$ days, their models will no longer be shown there either. See [`723a8f8df`](https://github.com/forecastingresearch/forecastbench/commit/723a8f8df8d949d61bb84838ac4a7a853d413f90), [`c8e63f028`](https://github.com/forecastingresearch/forecastbench/commit/c8e63f028ba0ddb10e239b633ad122be37f7ea12), and [`2f7d8cec3`](https://github.com/forecastingresearch/forecastbench/commit/2f7d8cec31f04e389c1a267755da4acfca10c6f7).
+
+Additionally, we no longer show anonymous teams on the leaderboard as these are intended for experimentation and are not official submissions. These are now only shown in the [forecastbench-datasets repository](https://github.com/forecastingresearch/forecastbench-datasets/), with no rank number by their entry. See [`8039c2f96`](https://github.com/forecastingresearch/forecastbench/commit/8039c2f969c7c97691522dc8c27b78bfd6ae2c2a).
+
 # 2026-11-18
 
 Removed the baseline leaderboard which no longer served a purpose as models without web search are relatively handicapped on the benchmark. See [`48e5eed79`](https://github.com/forecastingresearch/forecastbench/commit/48e5eed791ebed8275dbd558b363cd09ab43bc47).
