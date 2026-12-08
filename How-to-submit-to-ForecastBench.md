@@ -24,7 +24,7 @@ Within 24 hours, you should receive an email with:
 
 ⚠️ Note: If any person is a member of multiple teams, there is a limit of 3 submissions across all teams to which that person belongs.
 
-⚠️ Note: You may submit a maximum of 3 forecast sets per forecast round, but only one of these may be submitted non-anonymously.
+⚠️ Note: You may submit a maximum of 3 forecast sets per forecast round, but only one of these may be submitted non-anonymously. If more than one is submitted non-anonymously, we'll maintain the non-anonymous status of the first non-anonymous file in alphabetical order; the others will be anonymized.
 
 ⚠️ Note: Organizations may only have one account. We only allow multiple accounts for very large organizations. Contact us if in doubt.
 
