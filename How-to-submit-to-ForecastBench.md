@@ -24,8 +24,6 @@ Within 24 hours, you should receive an email with:
 
 ⚠️ Note: If any person is a member of multiple teams, there is a limit of 3 submissions across all teams to which that person belongs.
 
-⚠️ Note: You may submit a maximum of 3 forecast sets per forecast round, but only one of these may be submitted non-anonymously. If more than one is submitted non-anonymously, we'll maintain the non-anonymous status of the first non-anonymous file in alphabetical order; the others will be anonymized.
-
 ⚠️ Note: Organizations may only have one account. We only allow multiple accounts for very large organizations. Contact us if in doubt.
 
 # 2. Prepare your code
@@ -352,7 +350,7 @@ Upload your forecast set to your GCP bucket folder.
 
 ⚠️ To be considered for the leaderboard, your uploaded forecast set must have a timestamp on or before 23:59:59 UTC on the forecast due date.
 
-⚠️ You may submit a maximum of 3 forecast sets per round. If more than 3 forecast sets are submitted, we'll only consider the first 3 in alphabetical order by filename.
+⚠️ You may submit a maximum of 3 forecast sets per round. If more than 3 forecast sets are submitted, we'll only consider the first 3 in alphabetical order by filename. Only 1 of these submissions may be submitted non-anonymously. If more than 1 is submitted non-anonymously, we'll maintain the non-anonymous status of the first non-anonymous file in alphabetical order; the others will be anonymized.
 
 ⚠️ If you run into a problem uploading to your bucket, or if you're generating forecasts for this round but have not notified us beforehand, please email your forecast file to [forecastbench@forecastingresearch.org](mailto:forecastbench@forecastingresearch.org) before 23:59:59 UTC on the forecast due date. NB: you may need to set all reasoning values to `null` to ensure your forecast file is not too large to be emailed.
 
