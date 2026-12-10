@@ -367,7 +367,9 @@ To submit anonymously, we will assign you an anonymous number `N` and you should
 ```
 Those are the values that map to the `Team` and `Org` columns of the [tournament leaderboard](https://www.forecastbench.org/tournament/). Your submitted file should be named `<<forecast_due_date>>.anonymous-{N}.<<i>>.json`, where `i` $\in \\{1,2,3\\}$.
 
-By default, anonymous submissions do not appear on the leaderboard. A checkbox must be selected to view their performance.
+The `model` field may not be used to de-anonymize your anonymous submissions. Hence it cannot refer to your organization name or to a model name submitted publicly.
+
+Anonymous submissions do not appear on the website leaderboard; they are only shown in the leaderboards in the [ForecstBench datasets repository](https://github.com/forecastingresearch/forecastbench-datasets/).
 
 Anonymous submissions cannot be de-anonymized at a later date. In other words, once the forecast due date has passed, the `organization`, `model_organization`, and `model` fields are fixed. If at a later date you decide to submit forecasts under your organization's name, those forecasts will not be associated with the forecasts that were submitted anonymously.
 
